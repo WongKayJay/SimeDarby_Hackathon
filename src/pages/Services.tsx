@@ -27,10 +27,10 @@ function RequestCard({ r }: { r: ServiceRequest }) {
         </div>
         <Badge tone={STATUS_TONE[r.status]}>{t(`req.status.${r.status}`)}</Badge>
       </div>
-      <p className="mt-3 text-ink-2">{r.description}</p>
-      {r.photo && <img src={r.photo} alt="" className="mt-3 max-h-48 rounded-md object-cover" />}
+      <p className="mt-4 text-ink-2">{r.description}</p>
+      {r.photo && <img src={r.photo} alt="" className="mt-4 max-h-48 rounded-md object-cover" />}
 
-      <ol className="mt-4 grid grid-cols-4 gap-1" aria-label={t(`req.status.${r.status}`)}>
+      <ol className="mt-6 grid grid-cols-4 gap-1.5" aria-label={t(`req.status.${r.status}`)}>
         {STEPS.map((s, i) => {
           const done = i <= reached
           const at = when(s)
@@ -81,7 +81,7 @@ export default function Services() {
         (state.requests.length === 0 ? (
           <EmptyState>{t('services.empty')}</EmptyState>
         ) : (
-          <ul className="grid gap-4 lg:grid-cols-2">
+          <ul className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
             {state.requests.map((r) => (
               <RequestCard key={r.id} r={r} />
             ))}
@@ -89,7 +89,7 @@ export default function Services() {
         ))}
 
       {tab === 'announcements' && (
-        <ul className="grid gap-4 lg:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
           {state.announcements.map((a) => (
             <Card key={a.id} as="li">
               <div className="flex items-center justify-between gap-2">
@@ -98,8 +98,8 @@ export default function Services() {
                 </Badge>
                 <span className="text-sm text-muted">{formatDate(a.date, lang)}</span>
               </div>
-              <h3 className="mt-3 text-lg font-semibold">{L(a.title)}</h3>
-              <p className="mt-1.5 text-ink-2">{L(a.body)}</p>
+              <h3 className="mt-4 text-lg font-semibold">{L(a.title)}</h3>
+              <p className="mt-2 text-ink-2">{L(a.body)}</p>
             </Card>
           ))}
         </ul>

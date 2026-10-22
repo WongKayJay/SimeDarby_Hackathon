@@ -66,9 +66,9 @@ export function AppShell() {
             </NavLink>
           ))}
         </nav>
-        <NavLink to="/rewards" className="mt-auto rounded-md bg-paper-3 p-4 hover:bg-rule-2">
+        <NavLink to="/rewards" className="mt-auto rounded-md bg-brand-soft p-4 transition-colors duration-(--dur-micro) ease-out hover:bg-sun-soft">
           <span className="block text-sm text-muted">{t('home.points')}</span>
-          <span className="font-display text-2xl font-semibold num">{formatNumber(summaries.balance, lang)}</span>
+          <span className="font-display text-2xl font-semibold text-brand num">{formatNumber(summaries.balance, lang)}</span>
           <span className="ml-1 text-sm text-muted">{t('common.pts')}</span>
         </NavLink>
       </aside>
@@ -95,7 +95,7 @@ export function AppShell() {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-6xl px-4 pb-28 pt-5 sm:px-6 lg:pb-12 lg:pl-[calc(16rem+2.5rem)] lg:pr-10 lg:pt-10">
+      <main className="mx-auto w-full max-w-6xl px-5 pb-32 pt-8 sm:px-8 lg:pb-16 lg:pl-[calc(16rem+3.5rem)] lg:pr-14 lg:pt-14">
         <Outlet />
       </main>
 

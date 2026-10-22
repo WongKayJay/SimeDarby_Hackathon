@@ -33,7 +33,7 @@ export default function Settings() {
   const p = state.profile
 
   return (
-    <div className="mx-auto max-w-2xl space-y-5">
+    <div className="mx-auto flex max-w-2xl flex-col gap-6">
       <PageHeader title={t('settings.title')} />
 
       <Card>

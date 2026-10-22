@@ -1,6 +1,6 @@
 import { CircleCheck, Coffee, Gift, Store, Ticket, Users } from 'lucide-react'
 import { useState } from 'react'
-import { Button, Card, cx, EmptyState, IconChip, PageHeader, Segmented, Sheet } from '../components/ui'
+import { BrandLayers, Button, Card, cx, EmptyState, IconChip, PageHeader, Segmented, Sheet, type Tone } from '../components/ui'
 import type { DictKey } from '../i18n'
 import { formatDate, formatMonth, formatNumber } from '../lib/dates'
 import { useApp } from '../store'
@@ -14,6 +14,9 @@ const CAT_ICON: Record<RewardCategory, React.ReactNode> = {
   community: <Users size={20} />,
   other: <Gift size={20} />,
 }
+
+// Categories take the brand's warm layers so the catalogue reads as one family.
+const CAT_TONE: Record<RewardCategory, Tone> = { food: 'sun', shop: 'power', community: 'brand', other: 'leaf' }
 
 function voucherCode(reward: Reward) {
   const chars = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'
@@ -58,15 +61,16 @@ export default function Rewards() {
     <div>
       <PageHeader title={t('nav.rewards')} />
 
-      <section className="mb-5 flex flex-wrap items-end justify-between gap-4 rounded-lg bg-hero p-5 text-on-hero shadow-lift sm:p-6">
-        <div>
-          <p className="text-sm opacity-85">{t('rewards.balance')}</p>
-          <p className="mt-1 flex items-baseline gap-2">
-            <span className="font-display text-[2.75rem] font-semibold leading-none num">{formatNumber(balance, lang)}</span>
-            <span className="opacity-85">{t('common.pts')}</span>
+      <section className="relative mb-10 flex flex-col gap-3 overflow-hidden rounded-lg bg-hero p-6 text-on-hero shadow-lift sm:p-8">
+        <BrandLayers />
+        <div className="relative">
+          <p className="text-sm text-muted">{t('rewards.balance')}</p>
+          <p className="mt-2 flex items-baseline gap-2">
+            <span className="font-display text-[2.75rem] font-semibold leading-none text-brand num">{formatNumber(balance, lang)}</span>
+            <span className="text-muted">{t('common.pts')}</span>
           </p>
         </div>
-        <p className="text-sm opacity-85 num">{t('home.earnedThisMonth', { n: formatNumber(summaries.earnedThisMonth, lang) })}</p>
+        <p className="relative text-sm text-muted num">{t('home.earnedThisMonth', { n: formatNumber(summaries.earnedThisMonth, lang) })}</p>
       </section>
 
       <Segmented<Tab>
@@ -82,7 +86,7 @@ export default function Rewards() {
 
       {tab === 'catalogue' && (
         <>
-          <div className="scroll-x -mx-4 mb-4 flex gap-2 px-4 sm:mx-0 sm:px-0" role="group" aria-label={t('rewards.catalogue')}>
+          <div className="scroll-x -mx-5 mb-6 flex gap-2 px-5 sm:mx-0 sm:px-0" role="group" aria-label={t('rewards.catalogue')}>
             {CATS.map((c) => (
               <button
                 key={c}
@@ -97,22 +101,21 @@ export default function Rewards() {
               </button>
             ))}
           </div>
-          <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:gap-6 xl:grid-cols-3">
             {state.rewards
               .filter((r) => cat === 'all' || r.category === cat)
               .map((r) => {
                 const short = r.cost - balance
                 return (
                   <Card key={r.id} as="li" className="flex flex-col">
-                    <div className="flex items-start gap-3">
-                      <IconChip tone="brand">{CAT_ICON[r.category]}</IconChip>
+                    <div className="flex items-start gap-4">
+                      <IconChip tone={CAT_TONE[r.category]}>{CAT_ICON[r.category]}</IconChip>
                       <div className="min-w-0">
                         <h3 className="text-base font-semibold">{L(r.title)}</h3>
-                        <p className="text-sm text-muted">{r.partner}</p>
+                        <p className="mt-0.5 text-sm text-muted">{r.partner}</p>
                       </div>
                     </div>
-                    <p className="mt-3 text-sm text-ink-2">{L(r.description)}</p>
-                    <div className="mt-auto flex items-center justify-between gap-3 pt-4">
+                    <div className="mt-auto flex items-center justify-between gap-3 pt-6">
                       <span className="font-display text-lg font-semibold num">
                         {formatNumber(r.cost, lang)} <span className="text-sm font-normal text-muted">{t('common.pts')}</span>
                       </span>
@@ -135,7 +138,7 @@ export default function Rewards() {
         (state.redemptions.length === 0 ? (
           <EmptyState>{t('rewards.noVouchers')}</EmptyState>
         ) : (
-          <ul className="grid gap-3 sm:grid-cols-2">
+          <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:gap-6">
             {state.redemptions.map((red) => {
               const r = rewardById(red.rewardId)
               if (!r) return null
@@ -152,7 +155,7 @@ export default function Rewards() {
                       </p>
                     </div>
                   </div>
-                  <p className="mt-4 rounded-md border border-dashed border-rule bg-paper-3 py-3 text-center font-display text-xl font-semibold tracking-[0.12em] num">
+                  <p className="mt-6 rounded-md border border-dashed border-rule bg-paper-3 py-4 text-center font-display text-xl font-semibold tracking-[0.12em] num">
                     {red.code}
                   </p>
                 </Card>
@@ -165,7 +168,7 @@ export default function Rewards() {
         <Card>
           <ul className="divide-y divide-rule-2">
             {state.ledger.slice(0, 40).map((l) => (
-              <li key={l.id} className="flex items-center justify-between gap-3 py-3">
+              <li key={l.id} className="flex items-center justify-between gap-4 py-4 first:pt-0 last:pb-0">
                 <div className="min-w-0">
                   <p className="truncate font-medium">{ledgerLabel(l)}</p>
                   <p className="text-sm text-muted">{formatDate(l.date, lang)}</p>
@@ -187,8 +190,10 @@ export default function Rewards() {
       >
         {selected && !issued && (
           <div>
-            <p className="text-ink-2">{t('rewards.confirmBody', { cost: formatNumber(selected.cost, lang) })}</p>
-            <div className="mt-6 flex flex-wrap justify-end gap-2">
+            <p className="text-sm text-muted">{selected.partner}</p>
+            <p className="mt-1 text-ink-2">{L(selected.description)}</p>
+            <p className="mt-6 text-ink-2">{t('rewards.confirmBody', { cost: formatNumber(selected.cost, lang) })}</p>
+            <div className="mt-8 flex flex-wrap justify-end gap-3">
               <Button variant="secondary" onClick={closeSheet}>
                 {t('common.cancel')}
               </Button>

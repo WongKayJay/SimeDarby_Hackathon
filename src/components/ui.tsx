@@ -70,12 +70,12 @@ export function Spinner({ className }: { className?: string }) {
 }
 
 export function Card({ className, children, as: Tag = 'section' }: { className?: string; children: ReactNode; as?: 'section' | 'div' | 'article' | 'li' }) {
-  return <Tag className={cx('rounded-lg bg-paper-2 p-4 shadow-card sm:p-5', className)}>{children}</Tag>
+  return <Tag className={cx('rounded-lg bg-paper-2 p-6 shadow-card sm:p-7', className)}>{children}</Tag>
 }
 
 export function SectionTitle({ children, action }: { children: ReactNode; action?: ReactNode }) {
   return (
-    <div className="mb-3 flex items-center justify-between gap-3">
+    <div className="mb-5 flex items-center justify-between gap-3">
       <h2 className="text-lg font-semibold">{children}</h2>
       {action}
     </div>
@@ -84,24 +84,42 @@ export function SectionTitle({ children, action }: { children: ReactNode; action
 
 export function PageHeader({ title, subtitle, action }: { title: string; subtitle?: string; action?: ReactNode }) {
   return (
-    <header className="mb-5 flex flex-wrap items-end justify-between gap-3">
+    <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
       <div className="min-w-0">
-        <h1 className="text-[1.75rem] font-semibold sm:text-[2rem]">{title}</h1>
-        {subtitle && <p className="mt-1 text-muted">{subtitle}</p>}
+        <h1 className="text-[1.875rem] font-semibold sm:text-[2.25rem]">{title}</h1>
+        {subtitle && <p className="mt-2 text-muted">{subtitle}</p>}
       </div>
       {action}
     </header>
   )
 }
 
-export type Tone = 'brand' | 'leaf' | 'power' | 'water' | 'alert'
+/**
+ * The Sime Darby logo's layered edge (yellow → orange → red), drawn as three thin arcs in a card corner.
+ * The parent needs `relative overflow-hidden`; content above it needs `relative`.
+ */
+export function BrandLayers({ className }: { className?: string }) {
+  return (
+    <div aria-hidden className={cx('pointer-events-none absolute -right-24 -top-24 size-48 sm:-right-20 sm:-top-20 sm:size-56', className)}>
+      <span className="absolute inset-0 rounded-full border-[7px] border-gold" />
+      <span className="absolute inset-[7px] rounded-full border-[7px] border-sun" />
+      <span className="absolute inset-[14px] rounded-full border-[7px] border-ember" />
+    </div>
+  )
+}
+
+/** Vertical rhythm for a page: generous separation between groups. */
+export const pageStack = 'flex flex-col gap-8 lg:gap-10'
+
+export type Tone = 'brand' | 'sun' | 'leaf' | 'power' | 'water' | 'alert'
 
 const fills: Record<Tone, string> = {
   brand: 'bg-brand',
+  sun: 'bg-sun',
   leaf: 'bg-leaf-fill',
   power: 'bg-power-fill',
   water: 'bg-water-fill',
-  alert: 'bg-alert',
+  alert: 'bg-sun',
 }
 
 /** Horizontal progress. Value is 0–1; anything above 1 shows full. Animates transform only. */
@@ -126,6 +144,7 @@ export function Progress({ value, tone = 'leaf', label, className }: { value: nu
 
 const softs: Record<Tone, string> = {
   brand: 'bg-brand-soft text-brand',
+  sun: 'bg-sun-soft text-sun-ink',
   leaf: 'bg-leaf-soft text-leaf',
   power: 'bg-power-soft text-power',
   water: 'bg-water-soft text-water',
@@ -157,7 +176,7 @@ export function Segmented<T extends string>({
   label: string
 }) {
   return (
-    <div role="tablist" aria-label={label} className="mb-5 flex">
+    <div role="tablist" aria-label={label} className="mb-8 flex">
       <div className="flex w-full gap-1 rounded-full bg-paper-3 p-1 sm:w-auto">
         {options.map((o) => {
           const active = o.value === value
@@ -211,8 +230,8 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
       }}
     >
       {open && (
-        <div ref={bodyRef} tabIndex={-1} className="safe-bottom max-h-[92dvh] overflow-y-auto p-5 outline-none">
-          <div className="mb-4 flex items-start justify-between gap-3">
+        <div ref={bodyRef} tabIndex={-1} className="safe-bottom max-h-[92dvh] overflow-y-auto p-6 outline-none sm:p-7">
+          <div className="mb-6 flex items-start justify-between gap-3">
             <h2 className="pt-1.5 text-xl font-semibold">{title}</h2>
             <IconButton label={t('common.close')} onClick={onClose} className="-mr-2 -mt-1">
               <X size={20} />

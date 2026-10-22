@@ -91,7 +91,7 @@ export default function NewRequest() {
       </Link>
       <PageHeader title={t('services.new')} />
       <Card>
-        <form onSubmit={submit} className="space-y-5" noValidate>
+        <form onSubmit={submit} className="space-y-7" noValidate>
           <fieldset>
             <legend className="mb-2 text-sm font-medium">{t('req.category')}</legend>
             <div className="grid gap-2 sm:grid-cols-2">

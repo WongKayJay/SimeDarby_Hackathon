@@ -1,83 +1,63 @@
 import { CircleCheck, Droplet, TriangleAlert } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
-import { Button, Card, SectionTitle } from '../../components/ui'
-import { UtilityOverview, UtilityPoints, UtilityTarget, UtilityTrend } from '../../components/Utility'
+import { TipList } from '../../components/TipList'
+import { Button, Card, pageStack } from '../../components/ui'
+import { UtilityOverview, UtilityTarget, UtilityTrend } from '../../components/Utility'
 import { WATER_TIPS } from '../../data/tips'
 import { formatDate, formatNumber } from '../../lib/dates'
 import { useApp } from '../../store'
 
 export default function Water() {
-  const { t, lang, L, summaries, dispatch } = useApp()
+  const { t, lang, summaries, dispatch } = useApp()
   const navigate = useNavigate()
   const u = summaries.water
   const props = { kind: 'water' as const, u, tone: 'water' as const, unit: t('common.m3'), digits: 1 }
+  const alert = summaries.alerts[0]
 
   return (
-    <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:gap-6">
-      <UtilityOverview {...props} />
+    <div className={pageStack}>
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
+        <UtilityOverview {...props} />
 
-      <Card>
-        <SectionTitle>{t('water.alerts')}</SectionTitle>
-        {summaries.alerts.length === 0 ? (
-          <p className="flex items-center gap-2 text-ink-2">
-            <CircleCheck size={18} className="text-leaf" aria-hidden /> {t('water.noAlerts')}
-          </p>
+        {alert ? (
+          <section className="flex flex-col rounded-lg bg-alert-soft p-6 sm:p-7" role="alert">
+            <p className="flex items-center gap-2 font-semibold text-alert">
+              <TriangleAlert size={20} aria-hidden />
+              {t('water.alertTitle', { date: formatDate(alert.date, lang) })}
+            </p>
+            <p className="mt-3 text-ink-2 num">
+              {t('water.alertBody', { l: formatNumber(alert.litres, lang), x: formatNumber(alert.litres / alert.typical, lang, 1) })}
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3 lg:mt-auto lg:pt-6">
+              <Button
+                onClick={() =>
+                  navigate('/services/new', {
+                    state: {
+                      category: 'leak',
+                      description: t('req.leakPrefill', { date: formatDate(alert.date, lang), l: formatNumber(alert.litres, lang) }),
+                    },
+                  })
+                }
+              >
+                {t('water.reportLeak')}
+              </Button>
+              <Button variant="ghost" onClick={() => dispatch({ type: 'dismissAlert', id: alert.id })}>
+                {t('common.dismiss')}
+              </Button>
+            </div>
+          </section>
         ) : (
-          <ul className="space-y-3">
-            {summaries.alerts.map((a) => (
-              <li key={a.id} className="rounded-md bg-alert-soft p-4" role="alert">
-                <p className="flex items-center gap-2 font-semibold text-alert">
-                  <TriangleAlert size={18} aria-hidden />
-                  {t('water.alertTitle', { date: formatDate(a.date, lang) })}
-                </p>
-                <p className="mt-1.5 text-sm text-ink-2 num">
-                  {t('water.alertBody', {
-                    l: formatNumber(a.litres, lang),
-                    x: formatNumber(a.litres / a.typical, lang, 1),
-                    t: formatNumber(a.typical, lang),
-                  })}
-                </p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  <Button
-                    size="sm"
-                    onClick={() =>
-                      navigate('/services/new', {
-                        state: {
-                          category: 'leak',
-                          description: t('req.leakPrefill', { date: formatDate(a.date, lang), l: formatNumber(a.litres, lang) }),
-                        },
-                      })
-                    }
-                  >
-                    {t('water.reportLeak')}
-                  </Button>
-                  <Button size="sm" variant="ghost" onClick={() => dispatch({ type: 'dismissAlert', id: a.id })}>
-                    {t('common.dismiss')}
-                  </Button>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <Card className="flex items-center gap-3 text-ink-2">
+            <CircleCheck size={20} className="text-leaf" aria-hidden /> {t('water.noAlerts')}
+          </Card>
         )}
-      </Card>
-
-      <div className="lg:col-span-2">
-        <UtilityTrend {...props} />
       </div>
-      <UtilityTarget {...props} />
-      <UtilityPoints {...props} />
 
-      <Card className="lg:col-span-2">
-        <SectionTitle>{t('water.tips')}</SectionTitle>
-        <ul className="grid gap-3 md:grid-cols-2">
-          {WATER_TIPS.map((tip, i) => (
-            <li key={i} className="flex gap-3 text-ink-2">
-              <Droplet size={18} className="mt-0.5 shrink-0 text-water" aria-hidden />
-              {L(tip)}
-            </li>
-          ))}
-        </ul>
-      </Card>
+      <UtilityTrend {...props} />
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start">
+        <UtilityTarget {...props} />
+        <TipList title={t('water.tips')} tips={WATER_TIPS} icon={<Droplet size={18} className="text-water" aria-hidden />} />
+      </div>
     </div>
   )
 }

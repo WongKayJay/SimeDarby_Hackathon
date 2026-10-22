@@ -51,7 +51,7 @@ All numbers are sample data, generated relative to today so the app always looks
 | `src/data/` | Demo data and saving tips |
 | `src/pages/` | One file per screen |
 
-**Brand colours.** The blue and green in `tokens.css` approximate Sime Darby's palette. Replace `--color-brand` and `--color-hero` (and their dark-mode values) with the official values.
+**Brand colours.** "Soft heritage": Sime Darby Property's heritage red (`--color-brand`) is used only as an accent (buttons, active states, key numbers) on warm cream and sand surfaces (`--color-paper`, `--color-hero`), with the logo's orange and yellow layers as muted accents (`--color-sun`, `--color-gold`, `--color-ember`). The values are matched by eye to the published logo; swap in official hex values in `src/styles/tokens.css` if the brand team provides them. Warnings use amber so red stays the brand colour; water stays blue and recycling green so they read at a glance.
 
 **Electricity estimate.** Uses TNB's domestic rate from July 2025 (energy + capacity + network = 44.43 sen/kWh, plus a RM10 retail charge above 600 kWh). AFA, the EEI rebate, KWTBB and SST are excluded, and the app labels the figure as an estimate.
 

@@ -16,27 +16,30 @@ const METRIC: Record<ChallengeMetric, { tone: Tone; icon: React.ReactNode }> = {
 
 function ChallengeCard({ c }: { c: Challenge }) {
   const { t, L, state, dispatch } = useApp()
-  const sorted = [...c.areas].sort((a, b) => b.progress - a.progress)
+  const sorted = [...c.areas].sort((a, b) => b.progress - a.progress).map((a, i) => ({ ...a, rank: i + 1 }))
   const leader = sorted[0]
   const m = METRIC[c.metric]
+  // Top three plus the resident's own area, so the card stays short.
+  const shown = sorted.filter((a) => a.rank <= 3 || a.area === state.profile.area)
 
   return (
     <Card as="li" className="flex flex-col">
-      <div className="flex items-start gap-3">
+      <div className="flex items-start gap-4">
         <IconChip tone={m.tone}>{m.icon}</IconChip>
         <div className="min-w-0 flex-1">
           <h3 className="text-lg font-semibold">{L(c.title)}</h3>
-          <p className="text-sm text-muted">{L(c.goalLabel)}</p>
+          <p className="mt-1 text-sm text-muted">{L(c.goalLabel)}</p>
         </div>
       </div>
-      {c.createdByMe && <Badge className="mt-3 self-start">{t('challenge.byYou')}</Badge>}
+      {c.createdByMe && <Badge className="mt-4 self-start">{t('challenge.byYou')}</Badge>}
 
-      <ol className="mt-4 space-y-3">
-        {sorted.map((a, i) => {
+      <ol className="mt-6 space-y-5">
+        {shown.map((a) => {
           const mine = a.area === state.profile.area
+          const i = a.rank - 1
           return (
             <li key={a.area}>
-              <div className="mb-1 flex items-baseline justify-between gap-2 text-sm">
+              <div className="mb-2 flex items-baseline justify-between gap-2 text-sm">
                 <span className={cx('flex min-w-0 items-center gap-1.5', mine && 'font-semibold')}>
                   <span className="w-4 shrink-0 text-muted num">{i + 1}</span>
                   <span className="truncate">{a.area}</span>
@@ -50,7 +53,7 @@ function ChallengeCard({ c }: { c: Challenge }) {
         })}
       </ol>
 
-      <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5">
+      <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-8">
         {leader && (
           <p className="flex items-center gap-1.5 text-sm text-muted">
             <Trophy size={16} className="text-power" aria-hidden /> {t('challenge.leading', { area: leader.area })}
@@ -105,7 +108,7 @@ function CreateChallenge({ open, onClose }: { open: boolean; onClose: () => void
 
   return (
     <Sheet open={open} onClose={onClose} title={t('challenge.createTitle')}>
-      <form onSubmit={submit} className="space-y-4" noValidate>
+      <form onSubmit={submit} className="space-y-6" noValidate>
         <Field label={t('challenge.name')}>
           <input className={inputClass} value={name} onChange={(e) => setName(e.target.value)} placeholder={t('challenge.namePlaceholder')} />
         </Field>
@@ -192,11 +195,11 @@ export default function Community() {
 
       {tab === 'challenges' && (
         <>
-          <p className="mb-4 flex items-start gap-2 rounded-md bg-brand-soft px-4 py-3 text-sm text-ink-2">
-            <ShieldCheck size={18} className="mt-0.5 shrink-0 text-brand" aria-hidden />
+          <p className="mb-6 flex items-center gap-2 text-sm text-muted">
+            <ShieldCheck size={16} className="shrink-0 text-brand" aria-hidden />
             {t('challenge.privacy')}
           </p>
-          <ul className="grid gap-4 lg:grid-cols-2 xl:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8 xl:grid-cols-3">
             {state.challenges.map((c) => (
               <ChallengeCard key={c.id} c={c} />
             ))}
@@ -205,7 +208,7 @@ export default function Community() {
       )}
 
       {tab === 'groups' && (
-        <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:gap-6 xl:grid-cols-3">
           {state.groups.map((g) => (
             <Card key={g.id} as="li" className="flex flex-col">
               <div className="flex items-start justify-between gap-3">
@@ -213,12 +216,12 @@ export default function Community() {
                 {g.joined && <Badge tone="leaf">{t('group.joined')}</Badge>}
               </div>
               <p className="mt-1 text-sm text-muted">{t('group.members', { n: g.members })}</p>
-              <p className="mt-3 text-ink-2">{L(g.description)}</p>
-              <p className="mt-3 flex items-start gap-2 text-sm text-muted">
+              <p className="mt-4 text-ink-2">{L(g.description)}</p>
+              <p className="mt-4 flex items-start gap-2 text-sm text-muted">
                 <CalendarDays size={16} className="mt-0.5 shrink-0" aria-hidden />
                 {t('group.next', { date: formatDate(g.nextMeet.date, lang, true), place: g.nextMeet.place })}
               </p>
-              <div className="mt-auto pt-4">
+              <div className="mt-auto pt-6">
                 <Button
                   size="sm"
                   variant={g.joined ? 'secondary' : 'primary'}

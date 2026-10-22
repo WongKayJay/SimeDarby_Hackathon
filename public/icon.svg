@@ -1,6 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#1f3f8f"/>
-  <path d="M256 112c-70 52-112 112-112 172a112 112 0 0 0 224 0c0-60-42-120-112-172z" fill="#7fc79a"/>
-  <path d="M256 196v220" stroke="#1f3f8f" stroke-width="22" stroke-linecap="round"/>
-  <path d="M256 300l-52-44M256 348l52-44" stroke="#1f3f8f" stroke-width="22" stroke-linecap="round"/>
+  <defs><clipPath id="c"><rect width="512" height="512" rx="112"/></clipPath></defs>
+  <g clip-path="url(#c)">
+    <rect width="512" height="512" fill="#ae2d2f"/>
+    <!-- Thin layered corner echoing the brand's yellow → orange → red edge -->
+    <circle cx="512" cy="0" r="200" fill="none" stroke="#efcc83" stroke-width="28"/>
+    <circle cx="512" cy="0" r="172" fill="none" stroke="#e29858" stroke-width="28"/>
+    <!-- Leaf -->
+    <path d="M226 150c-74 54-118 116-118 178a118 118 0 0 0 236 0c0-62-44-124-118-178z" fill="#faf6f2"/>
+    <path d="M226 238v214" stroke="#ae2d2f" stroke-width="22" stroke-linecap="round"/>
+    <path d="M226 338l-50-42M226 384l50-42" stroke="#ae2d2f" stroke-width="22" stroke-linecap="round"/>
+  </g>
 </svg>

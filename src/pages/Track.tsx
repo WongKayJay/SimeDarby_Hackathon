@@ -18,7 +18,7 @@ export default function Track() {
 
   return (
     <div>
-      <PageHeader title={t(`track.${kind}`)} subtitle={t('common.demoData')} />
+      <PageHeader title={t('nav.track')} />
       <Segmented<Kind>
         label={t('nav.track')}
         value={kind}

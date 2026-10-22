@@ -10,6 +10,7 @@ export interface Bar {
 
 const fill: Record<Tone, string> = {
   brand: 'bg-brand',
+  sun: 'bg-sun',
   leaf: 'bg-leaf-fill',
   power: 'bg-power-fill',
   water: 'bg-water-fill',
@@ -65,7 +66,7 @@ export function BarChart({
           ))}
         </div>
       </div>
-      <div className="mt-2 flex gap-[3%] text-[0.7rem] text-muted" aria-hidden>
+      <div className="mt-3 flex gap-[3%] text-xs text-muted" aria-hidden>
         {bars.map((b, i) => (
           <span
             key={b.key}
@@ -80,11 +81,10 @@ export function BarChart({
           </span>
         ))}
       </div>
-      <figcaption className="mt-3 text-xs text-muted">{caption}</figcaption>
+      <figcaption className="sr-only">{caption}</figcaption>
       {/* Tables ignore sr-only's 1px width, so the wrapper does the clipping. */}
       <div className="sr-only">
         <table>
-          <caption>{caption}</caption>
           <tbody>
             {bars.map((b) => (
               <tr key={b.key}>

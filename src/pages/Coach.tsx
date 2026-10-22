@@ -36,7 +36,7 @@ export default function Coach() {
     <div className="mx-auto flex max-w-3xl flex-col">
       <PageHeader title={t('coach.title')} subtitle={t('coach.subtitle')} />
 
-      <div className="space-y-3 pb-40 lg:pb-28" aria-live="polite">
+      <div className="space-y-4 pb-36 lg:pb-28" aria-live="polite">
         <Bubble role="coach">{t('coach.greeting', { name: state.profile.name })}</Bubble>
         {messages.map((m, i) => (
           <Bubble key={i} role={m.role}>
@@ -49,7 +49,7 @@ export default function Coach() {
           </Bubble>
         )}
         {messages.length === 0 && (
-          <div className="flex flex-wrap gap-2 pt-2">
+          <div className="flex flex-wrap gap-2 pt-4">
             {SUGGESTIONS.map((k) => (
               <button
                 key={k}
@@ -69,7 +69,7 @@ export default function Coach() {
           e.preventDefault()
           send(input)
         }}
-        className="fixed inset-x-0 bottom-[4.6rem] z-20 border-t border-rule-2 bg-paper px-4 py-3 lg:bottom-0 lg:left-64 lg:px-10"
+        className="fixed inset-x-0 bottom-[4.6rem] z-20 border-t border-rule-2 bg-paper px-5 py-4 lg:bottom-0 lg:left-64 lg:px-14"
       >
         <div className="mx-auto flex max-w-3xl items-center gap-2">
           <label className="sr-only" htmlFor="coach-input">
@@ -92,7 +92,6 @@ export default function Coach() {
             <SendHorizontal size={20} />
           </IconButton>
         </div>
-        <p className="mx-auto mt-1.5 max-w-3xl text-center text-xs text-muted">{t('coach.disclaimer')}</p>
       </form>
     </div>
   )
@@ -103,7 +102,7 @@ function Bubble({ role, children }: { role: ChatMessage['role']; children: React
     <div className={cx('flex', role === 'user' ? 'justify-end' : 'justify-start')}>
       <div
         className={cx(
-          'reveal max-w-[85%] whitespace-pre-line rounded-lg px-4 py-3',
+          'reveal max-w-[85%] whitespace-pre-line rounded-lg px-5 py-3.5 leading-relaxed',
           role === 'user' ? 'rounded-br-sm bg-brand text-on-brand' : 'rounded-bl-sm bg-paper-2 text-ink shadow-card',
         )}
       >
