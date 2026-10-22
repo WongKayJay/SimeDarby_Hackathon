@@ -1,0 +1,239 @@
+import { CalendarDays, Droplet, Plus, Recycle, ShieldCheck, Trophy, Zap } from 'lucide-react'
+import { useState } from 'react'
+import { Badge, Button, Card, cx, Field, IconChip, inputClass, PageHeader, Progress, Segmented, Sheet, type Tone } from '../components/ui'
+import { AREAS } from '../data/seed'
+import { formatDate, monthKey, uid } from '../lib/dates'
+import { useApp } from '../store'
+import type { Challenge, ChallengeMetric } from '../types'
+
+type Tab = 'challenges' | 'groups'
+
+const METRIC: Record<ChallengeMetric, { tone: Tone; icon: React.ReactNode }> = {
+  recycling: { tone: 'leaf', icon: <Recycle size={20} /> },
+  electricity: { tone: 'power', icon: <Zap size={20} /> },
+  water: { tone: 'water', icon: <Droplet size={20} /> },
+}
+
+function ChallengeCard({ c }: { c: Challenge }) {
+  const { t, L, state, dispatch } = useApp()
+  const sorted = [...c.areas].sort((a, b) => b.progress - a.progress)
+  const leader = sorted[0]
+  const m = METRIC[c.metric]
+
+  return (
+    <Card as="li" className="flex flex-col">
+      <div className="flex items-start gap-3">
+        <IconChip tone={m.tone}>{m.icon}</IconChip>
+        <div className="min-w-0 flex-1">
+          <h3 className="text-lg font-semibold">{L(c.title)}</h3>
+          <p className="text-sm text-muted">{L(c.goalLabel)}</p>
+        </div>
+      </div>
+      {c.createdByMe && <Badge className="mt-3 self-start">{t('challenge.byYou')}</Badge>}
+
+      <ol className="mt-4 space-y-3">
+        {sorted.map((a, i) => {
+          const mine = a.area === state.profile.area
+          return (
+            <li key={a.area}>
+              <div className="mb-1 flex items-baseline justify-between gap-2 text-sm">
+                <span className={cx('flex min-w-0 items-center gap-1.5', mine && 'font-semibold')}>
+                  <span className="w-4 shrink-0 text-muted num">{i + 1}</span>
+                  <span className="truncate">{a.area}</span>
+                  {mine && <Badge>{t('challenge.yourArea')}</Badge>}
+                </span>
+                <span className="shrink-0 text-muted num">{Math.round(a.progress * 100)}%</span>
+              </div>
+              <Progress value={a.progress} tone={mine ? 'brand' : m.tone} label={a.area} />
+            </li>
+          )
+        })}
+      </ol>
+
+      <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5">
+        {leader && (
+          <p className="flex items-center gap-1.5 text-sm text-muted">
+            <Trophy size={16} className="text-power" aria-hidden /> {t('challenge.leading', { area: leader.area })}
+          </p>
+        )}
+        <Button
+          size="sm"
+          variant={c.joined ? 'secondary' : 'primary'}
+          aria-pressed={c.joined}
+          onClick={() => dispatch({ type: 'toggleChallenge', id: c.id })}
+        >
+          {c.joined ? t('challenge.joined') : t('challenge.join')}
+        </Button>
+      </div>
+    </Card>
+  )
+}
+
+function CreateChallenge({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const { t, state, dispatch, today } = useApp()
+  const [name, setName] = useState('')
+  const [goal, setGoal] = useState('')
+  const [metric, setMetric] = useState<ChallengeMetric>('recycling')
+  const [areas, setAreas] = useState<string[]>([state.profile.area])
+  const [error, setError] = useState(false)
+
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!name.trim() || !goal.trim() || areas.length < 2) {
+      setError(true)
+      return
+    }
+    const text = (s: string) => ({ en: s, ms: s, zh: s })
+    dispatch({
+      type: 'createChallenge',
+      challenge: {
+        id: `ch-${uid()}`,
+        title: text(name.trim()),
+        goalLabel: text(goal.trim()),
+        metric,
+        month: monthKey(today),
+        areas: areas.map((area) => ({ area, progress: 0, households: 0 })),
+        joined: true,
+        createdByMe: true,
+      },
+    })
+    setName('')
+    setGoal('')
+    setError(false)
+    onClose()
+  }
+
+  return (
+    <Sheet open={open} onClose={onClose} title={t('challenge.createTitle')}>
+      <form onSubmit={submit} className="space-y-4" noValidate>
+        <Field label={t('challenge.name')}>
+          <input className={inputClass} value={name} onChange={(e) => setName(e.target.value)} placeholder={t('challenge.namePlaceholder')} />
+        </Field>
+        <fieldset>
+          <legend className="mb-1.5 text-sm font-medium">{t('challenge.metric')}</legend>
+          <div className="flex flex-wrap gap-2">
+            {(Object.keys(METRIC) as ChallengeMetric[]).map((m) => (
+              <button
+                type="button"
+                key={m}
+                aria-pressed={metric === m}
+                onClick={() => setMetric(m)}
+                className={cx(
+                  'min-h-10 rounded-full border px-4 text-sm font-medium no-wrap',
+                  metric === m ? 'border-brand bg-brand-soft text-brand' : 'border-rule hover:bg-paper-3',
+                )}
+              >
+                {t(`track.${m}`)}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+        <Field label={t('challenge.goal')}>
+          <input className={inputClass} value={goal} onChange={(e) => setGoal(e.target.value)} placeholder={t('challenge.goalPlaceholder')} />
+        </Field>
+        <fieldset>
+          <legend className="mb-1.5 text-sm font-medium">{t('challenge.areas')}</legend>
+          <div className="space-y-1">
+            {AREAS.map((a) => (
+              <label key={a} className="flex min-h-11 cursor-pointer items-center gap-3 rounded-sm px-2 hover:bg-paper-3">
+                <input
+                  type="checkbox"
+                  className="size-5 accent-(--color-brand)"
+                  checked={areas.includes(a)}
+                  onChange={(e) => setAreas((prev) => (e.target.checked ? [...prev, a] : prev.filter((x) => x !== a)))}
+                />
+                {a}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        {error && (
+          <p className="text-sm text-alert" role="alert">
+            {t('challenge.required')}
+          </p>
+        )}
+        <div className="flex justify-end gap-2 pt-2">
+          <Button type="button" variant="secondary" onClick={onClose}>
+            {t('common.cancel')}
+          </Button>
+          <Button type="submit">{t('challenge.create')}</Button>
+        </div>
+      </form>
+    </Sheet>
+  )
+}
+
+export default function Community() {
+  const { t, lang, L, state, dispatch } = useApp()
+  const [tab, setTab] = useState<Tab>('challenges')
+  const [creating, setCreating] = useState(false)
+
+  return (
+    <div>
+      <PageHeader
+        title={t('nav.community')}
+        action={
+          tab === 'challenges' && (
+            <Button variant="secondary" icon={<Plus size={18} />} onClick={() => setCreating(true)}>
+              {t('challenge.new')}
+            </Button>
+          )
+        }
+      />
+      <Segmented<Tab>
+        label={t('nav.community')}
+        value={tab}
+        onChange={setTab}
+        options={[
+          { value: 'challenges', label: t('community.challenges') },
+          { value: 'groups', label: t('community.groups') },
+        ]}
+      />
+
+      {tab === 'challenges' && (
+        <>
+          <p className="mb-4 flex items-start gap-2 rounded-md bg-brand-soft px-4 py-3 text-sm text-ink-2">
+            <ShieldCheck size={18} className="mt-0.5 shrink-0 text-brand" aria-hidden />
+            {t('challenge.privacy')}
+          </p>
+          <ul className="grid gap-4 lg:grid-cols-2 xl:grid-cols-3">
+            {state.challenges.map((c) => (
+              <ChallengeCard key={c.id} c={c} />
+            ))}
+          </ul>
+        </>
+      )}
+
+      {tab === 'groups' && (
+        <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          {state.groups.map((g) => (
+            <Card key={g.id} as="li" className="flex flex-col">
+              <div className="flex items-start justify-between gap-3">
+                <h3 className="text-lg font-semibold">{L(g.name)}</h3>
+                {g.joined && <Badge tone="leaf">{t('group.joined')}</Badge>}
+              </div>
+              <p className="mt-1 text-sm text-muted">{t('group.members', { n: g.members })}</p>
+              <p className="mt-3 text-ink-2">{L(g.description)}</p>
+              <p className="mt-3 flex items-start gap-2 text-sm text-muted">
+                <CalendarDays size={16} className="mt-0.5 shrink-0" aria-hidden />
+                {t('group.next', { date: formatDate(g.nextMeet.date, lang, true), place: g.nextMeet.place })}
+              </p>
+              <div className="mt-auto pt-4">
+                <Button
+                  size="sm"
+                  variant={g.joined ? 'secondary' : 'primary'}
+                  aria-pressed={g.joined}
+                  onClick={() => dispatch({ type: 'toggleGroup', id: g.id })}
+                >
+                  {g.joined ? t('group.leave') : t('group.join')}
+                </Button>
+              </div>
+            </Card>
+          ))}
+        </ul>
+      )}
+
+      <CreateChallenge open={creating} onClose={() => setCreating(false)} />
+    </div>
+  )
+}
