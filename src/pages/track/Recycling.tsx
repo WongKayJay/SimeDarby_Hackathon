@@ -57,7 +57,7 @@ export default function Recycling() {
                     >
                       <span className="mb-2 flex items-center gap-3 text-sm">
                         <MaterialIcon material={m} size="sm" />
-                        <span className="flex-1 font-medium">{t(`material.${m}`)}</span>
+                        <span className="flex-1 font-semibold">{t(`material.${m}`)}</span>
                         <span className="text-muted num">
                           {formatNumber(kg, lang, 1)} {t('common.kg')} · {POINTS_PER_KG[m]} {t('common.pts')}/{t('common.kg')}
                         </span>
@@ -78,7 +78,7 @@ export default function Recycling() {
             only && (
               <button
                 onClick={() => setOnly(undefined)}
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-leaf-soft px-3 text-sm font-medium text-leaf hover:bg-paper-3"
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-md bg-leaf-soft px-3 text-sm font-semibold text-leaf hover:bg-paper-3"
               >
                 {t('rec.showing', { m: t(`material.${only}`) })}
                 <X size={14} aria-label={t('rec.clear')} />
@@ -93,7 +93,7 @@ export default function Recycling() {
             <li key={d.id} className="flex items-center gap-4 py-4 first:pt-0 last:pb-0">
               <MaterialIcon material={d.material} />
               <div className="min-w-0 flex-1">
-                <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-medium">
+                <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold">
                   {t(`material.${d.material}`)}
                   {d.status === 'pending' && (
                     <Badge tone="power">
@@ -106,7 +106,7 @@ export default function Recycling() {
                 </p>
               </div>
               <div className="text-right num">
-                <p className="font-medium">
+                <p className="font-semibold">
                   {formatNumber(d.weightKg, lang, 1)} {t('common.kg')}
                 </p>
                 <p className="mt-0.5 text-sm text-leaf">+{d.points}</p>

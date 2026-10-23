@@ -12,7 +12,7 @@ Last updated: 2026-10-23. Start a new session by asking Claude to read this file
 - Impeccable's detector (`impeccable.cmd detect --json src`) returns `[]`.
 - Checked at 320, 375, 414, 768 and 1440px, in light and dark mode, and in en, ms and zh: no horizontal overflow and no console errors.
 - **Nothing is committed.** The folder isn't a git repo yet; the intended remote is `WongKayJay/SimeDarby_Hackathon`. Only commit or push when asked.
-- The last finished step was the **"Soft heritage"** palette, which the user picked after finding the earlier red palette straining. There are no pending tasks.
+- The last finished step was the **Township Signage** redesign (see Design below). Earlier palettes (civic blue, then "Soft heritage") are retired. There are no pending tasks; nothing from this round is committed yet.
 
 ## Feature checklist (all done)
 
@@ -34,7 +34,7 @@ Last updated: 2026-10-23. Start a new session by asking Claude to read this file
 2. **Coach:** rule-based now and LLM-ready (recommended option).
 3. **Brief:** residents are the audience; use is sustainability; it must be easy to use, in Sime Darby brand colours, and gentle on the eyes.
 4. **Copy and spacing:** less wordy and more spacing. Impeccable distill and layout passes are done.
-5. **Palette:** use more of the Sime Darby palette, then soften it. The user chose **Soft heritage**.
+5. **Palette:** first Soft heritage, then a full redesign. For the redesign the user confirmed: recognisably Sime Darby, residents phone first, and keep all features, three languages and light/dark. They chose the **Township Signage** direction.
 
 ## Stack
 
@@ -50,32 +50,16 @@ npm run preview   # serve the build (used port 4173 in this session)
 On this Windows machine, run this first in PowerShell so node and npm are on PATH:
 `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')`
 
-## Design: Soft heritage
+## Design: Township Signage (redesign, 2026-10-23)
 
-All values live in `src/styles/tokens.css` as OKLCH tokens in Tailwind `@theme`. Dark mode is defined under `prefers-color-scheme` and under `[data-theme=dark]`.
+The full design system is in `DESIGN.md` (with `.impeccable/design.json`). Product facts are in `PRODUCT.md`. The direction brief is `.impeccable/surfaces/src-main-tsx.md`.
 
-| Role | Token | Light value |
-|---|---|---|
-| Background | `paper` | cream #FAF6F2 |
-| Card | `paper-2` | ivory |
-| Points card | `hero` | sand #F4E7DD |
-| Brand accent | `brand` | heritage red #AE2D2F |
-| Logo layers | `gold`, `sun`, `ember` | muted yellow, orange, red |
-| Electricity | `power` | — |
-| Water | `water` | blue |
-| Recycling / good | `leaf` | green |
-| Warnings | `alert` | amber, so red stays the brand colour |
-
-Rules to keep:
-- Red is for accents only: the main button, the active tab, links, the points number, and your own area in challenges.
-- `BrandLayers` (in `src/components/ui.tsx`) draws three thin 7px arcs in the corner of the points cards.
-- Contrast: red on cream 6.07:1, red on sand 5.39:1, cream on red 6.28:1, amber on cream 4.87:1, dark-mode brand on paper 6.56:1.
-- Hallmark rules apply: no italic headings, every colour comes from a token, `overflow-x: clip` on html and body, and layouts are checked at 320, 375, 414 and 768px.
-- `.hallmark/log.json` holds the custom-theme entry.
-- PWA `theme_color` is `#faf6f2`, set in both `vite.config.ts` and `index.html`.
-- `public/icon.svg` is a red square with thin arcs and a cream leaf.
-
-Alternatives offered but not chosen: drop the arcs entirely, or a "Terracotta & sand" palette.
+- The redesign used all three design skills. Impeccable ran the product interview (PRODUCT.md) and a direction round: the roll assigned "Township Signage" and the user chose it over "Township Masterplan", "Metro Tiles", "Park Guide Map" and the category standard. Impeccable also ran an independent finish review: two fix rounds, then **ship** on the scored fixes; Settings and the sheets were not part of that review. Hallmark's rules and log apply (`.hallmark/log.json`). awesome-design-md's Oura reference informed data-only colour use.
+- Look: a sign-green shell (desktop rail, Home sign header, active tabs) on a pale grey-green ground. Direction-sign panels with an inset white border rule (`.sign-rule`, `SignPanel`). Overpass Variable for all text. A reversed points plate (one per screen). An amber diamond (`WarnDiamond`) for warnings.
+- Colours: sign green = shell, recycling and good; info blue = water; sign yellow (ink legend) = electricity; amber = warnings. Sime Darby red is used only for the brand plate (`BrandPlate`), the primary button and "you".
+- Signature: `MonthStrip` draws the month as a road with day posts, recycling drops, leak diamonds, a red YOU tag (drag or arrow keys) and a TARGET exit. On Home, the three trackers are direction signs showing distance to target.
+- Rewards catalogue is a dense list; chart target labels sit in a legend under the axis.
+- PWA `theme_color` is `#f7f9f5`. `public/icon.svg` is a red sign panel with an inset white rule and a white leaf.
 
 ## Where things live
 

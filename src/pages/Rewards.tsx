@@ -1,6 +1,6 @@
 import { Check, CircleCheck, Coffee, Copy, Gift, Store, Ticket, Users } from 'lucide-react'
 import { useState } from 'react'
-import { BrandLayers, Button, Card, CountUp, cx, EmptyState, IconChip, PageHeader, Progress, Segmented, Sheet, type Tone } from '../components/ui'
+import { Button, Card, CountUp, cx, EmptyState, IconChip, PageHeader, Progress, Segmented, Sheet, type Tone } from '../components/ui'
 import type { DictKey } from '../i18n'
 import { formatDate, formatMonth, formatNumber } from '../lib/dates'
 import { useApp } from '../store'
@@ -16,8 +16,8 @@ const CAT_ICON: Record<RewardCategory, React.ReactNode> = {
   other: <Gift size={20} />,
 }
 
-// Categories take the brand's warm layers so the catalogue reads as one family.
-const CAT_TONE: Record<RewardCategory, Tone> = { food: 'sun', shop: 'power', community: 'brand', other: 'leaf' }
+// Categories take the sign colours; red stays for the brand and the confirm button.
+const CAT_TONE: Record<RewardCategory, Tone> = { food: 'power', shop: 'water', community: 'leaf', other: 'leaf' }
 
 /** Copies a voucher code. The button's own label confirms it, so no toast is needed. */
 function CopyCode({ code }: { code: string }) {
@@ -90,23 +90,22 @@ export default function Rewards() {
     <div>
       <PageHeader title={t('nav.rewards')} />
 
-      <section className="relative mb-10 flex flex-col gap-3 overflow-hidden rounded-lg bg-hero p-6 text-on-hero shadow-lift sm:p-8">
-        <BrandLayers />
+      <section className="relative mb-10 flex flex-col gap-3 rounded-lg bg-hero p-6 text-on-hero sm:p-8">
         <div className="relative">
-          <p className="text-sm text-muted">{t('rewards.balance')}</p>
+          <p className="text-sm font-semibold text-on-hero-2">{t('rewards.balance')}</p>
           <p className="mt-2 flex items-baseline gap-2">
             <CountUp
               value={balance}
               format={(v) => formatNumber(Math.round(v), lang)}
-              className="font-display text-[2.75rem] font-semibold leading-none text-brand"
+              className="legend font-display text-[2.75rem] leading-none"
             />
-            <span className="text-muted">{t('common.pts')}</span>
+            <span className="text-on-hero-2">{t('common.pts')}</span>
           </p>
         </div>
-        <p className="relative text-sm text-muted num">{t('home.earnedThisMonth', { n: formatNumber(summaries.earnedThisMonth, lang) })}</p>
+        <p className="relative text-sm text-on-hero-2 num">{t('home.earnedThisMonth', { n: formatNumber(summaries.earnedThisMonth, lang) })}</p>
         {next && (
           <div className="relative mt-3 max-w-sm">
-            <p className="text-sm text-ink-2 num">{t('home.nextReward', { n: formatNumber(next.cost - balance, lang), title: L(next.title) })}</p>
+            <p className="text-sm font-semibold num">{t('home.nextReward', { n: formatNumber(next.cost - balance, lang), title: L(next.title) })}</p>
             <Progress value={balance / next.cost} tone="brand" label={L(next.title)} className="mt-2" />
           </div>
         )}
@@ -116,7 +115,7 @@ export default function Rewards() {
               setTab('catalogue')
               setCat('can')
             }}
-            className="relative mt-3 self-start text-sm font-medium text-brand hover:underline num"
+            className="relative mt-3 self-start text-sm font-bold underline-offset-4 hover:underline num"
           >
             {t('home.readyCount', { n: state.rewards.length })}
           </button>
@@ -136,54 +135,61 @@ export default function Rewards() {
 
       {tab === 'catalogue' && (
         <>
-          <div className="scroll-x -mx-5 mb-6 flex gap-2 px-5 sm:mx-0 sm:px-0" role="group" aria-label={t('rewards.catalogue')}>
+          <div
+            className="scroll-x -mx-5 mb-6 flex gap-2 px-5 sm:mx-0 sm:px-0 max-sm:[mask-image:linear-gradient(to_right,black_82%,transparent)]"
+            role="group"
+            aria-label={t('rewards.catalogue')}
+          >
             {CATS.map((c) => (
               <button
                 key={c}
                 aria-pressed={cat === c}
                 onClick={() => setCat(c)}
                 className={cx(
-                  'min-h-9 shrink-0 rounded-full border px-4 text-sm font-medium no-wrap transition-colors duration-(--dur-micro) ease-out',
-                  cat === c ? 'border-brand bg-brand-soft text-brand' : 'border-rule bg-paper-2 hover:bg-paper-3',
+                  'min-h-9 shrink-0 rounded-md border px-4 text-sm font-semibold no-wrap transition-colors duration-(--dur-micro) ease-out',
+                  cat === c ? 'border-sign bg-leaf-soft text-sign-strong' : 'border-rule bg-paper-2 hover:bg-paper-3',
                 )}
               >
                 {c === 'all' ? t('rewards.all') : c === 'can' ? t('rewards.canRedeem') : t(`cat.${c}`)}
               </button>
             ))}
           </div>
-          <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:gap-6 xl:grid-cols-3">
-            {state.rewards
-              .filter((r) => cat === 'all' || (cat === 'can' ? r.cost <= balance : r.category === cat))
-              .map((r) => {
-                const short = r.cost - balance
-                return (
-                  <Card key={r.id} as="li" className="flex flex-col">
-                    <div className="flex items-start gap-4">
-                      <IconChip tone={CAT_TONE[r.category]}>{CAT_ICON[r.category]}</IconChip>
+          <Card className="p-0! sm:p-0!">
+            <ul className="divide-y divide-rule-2">
+              {state.rewards
+                .filter((r) => cat === 'all' || (cat === 'can' ? r.cost <= balance : r.category === cat))
+                .map((r) => {
+                  const short = r.cost - balance
+                  return (
+                    <li key={r.id} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 px-4 py-3.5 sm:grid-cols-[auto_minmax(0,1fr)_5.5rem_auto] sm:px-6">
+                      <IconChip tone={CAT_TONE[r.category]} className="size-9! [&_svg]:size-[18px]">
+                        {CAT_ICON[r.category]}
+                      </IconChip>
                       <div className="min-w-0">
-                        <h3 className="text-base font-semibold">{L(r.title)}</h3>
-                        <p className="mt-0.5 text-sm text-muted">{r.partner}</p>
+                        <h3 className="text-base leading-snug">{L(r.title)}</h3>
+                        <p className="text-sm text-muted">{r.partner}</p>
+                        <p className="text-sm font-bold text-ink-2 no-wrap num sm:hidden">
+                          {formatNumber(r.cost, lang)} {t('common.pts')}
+                        </p>
                       </div>
-                    </div>
-                    <div className="mt-auto flex items-center justify-between gap-3 pt-6">
-                      <span className="font-display text-lg font-semibold num">
+                      <span className="hidden text-right font-display text-lg font-extrabold num sm:block">
                         {formatNumber(r.cost, lang)} <span className="text-sm font-normal text-muted">{t('common.pts')}</span>
                       </span>
                       {short > 0 ? (
-                        <span className="w-28 text-right text-sm text-muted num">
+                        <span className="w-24 text-right text-sm text-muted num">
                           {t('rewards.needMore', { n: formatNumber(short, lang) })}
                           <Progress value={balance / r.cost} tone="sun" label={L(r.title)} className="mt-1.5" />
                         </span>
                       ) : (
-                        <Button size="sm" onClick={() => setSelected(r)}>
+                        <Button size="sm" variant="secondary" onClick={() => setSelected(r)}>
                           {t('rewards.redeem')}
                         </Button>
                       )}
-                    </div>
-                  </Card>
-                )
-              })}
-          </ul>
+                    </li>
+                  )
+                })}
+            </ul>
+          </Card>
         </>
       )}
 
@@ -231,12 +237,12 @@ export default function Rewards() {
                   aria-pressed={kind === k}
                   onClick={() => setKind(k)}
                   className={cx(
-                    'flex min-h-9 shrink-0 items-center gap-2 rounded-full border px-4 text-sm font-medium no-wrap transition-colors duration-(--dur-micro) ease-out',
-                    kind === k ? 'border-brand bg-brand-soft text-brand' : 'border-rule bg-paper-2 hover:bg-paper-3',
+                    'flex min-h-9 shrink-0 items-center gap-2 rounded-md border px-4 text-sm font-semibold no-wrap transition-colors duration-(--dur-micro) ease-out',
+                    kind === k ? 'border-sign bg-leaf-soft text-sign-strong' : 'border-rule bg-paper-2 hover:bg-paper-3',
                   )}
                 >
                   {k === 'all' ? t('rewards.all') : k === 'redeem' ? t('rewards.redeemed') : t(`track.${k}`)}
-                  <span className={cx('num', kind === k ? 'text-brand' : 'text-muted')}>
+                  <span className={cx('num', kind === k ? 'text-sign-strong' : 'text-muted')}>
                     {total >= 0 ? '+' : '−'}
                     {formatNumber(Math.abs(total), lang)}
                   </span>
@@ -252,7 +258,7 @@ export default function Rewards() {
                 .map((l) => (
               <li key={l.id} className="flex items-center justify-between gap-4 py-4 first:pt-0 last:pb-0">
                 <div className="min-w-0">
-                  <p className="truncate font-medium">{ledgerLabel(l)}</p>
+                  <p className="truncate font-semibold">{ledgerLabel(l)}</p>
                   <p className="text-sm text-muted">{formatDate(l.date, lang)}</p>
                 </div>
                 <span className={cx('font-semibold num', l.amount >= 0 ? 'text-leaf' : 'text-ink-2')}>

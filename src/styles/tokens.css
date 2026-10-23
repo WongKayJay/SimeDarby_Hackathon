@@ -1,76 +1,85 @@
-/* Hallmark · app-shell: bottom tabs (mobile) + N3 side rail (desktop) · tone: soft-utilitarian · anchor hue: 25 (Sime Darby heritage red)
- * theme: custom · vibe: "soft heritage: cream, sand, red as accent" · paper: oklch(97.6% 0.007 75) · accent: oklch(50% 0.165 25)
- * display: Bricolage Grotesque · body: Geist · axes: light / geometric-sans / warm
- * studied: no · context: user-provided (residents · conservation + recycling · easy, Sime Darby colours, gentle on the eyes)
+/* Hallmark · app-shell: bottom tabs (mobile) + N3 side rail (desktop) · tone: civic-utilitarian · anchor hue: 158 (road-sign green)
+ * theme: custom · vibe: "township signage: sign green, highway lettering, Sime Darby red" · paper: oklch(96.4% 0.008 140) · accent: oklch(49% 0.18 25)
+ * display + body: Overpass (highway-sign lettering) · axes: light / grotesk-sans / chromatic-green
+ * direction: Township Signage (impeccable seed:0b14508697e1abc5) · see DESIGN.md
  *
- * Soft heritage: Sime Darby Property's heritage red is kept, but only as an accent (buttons, active
- * states, key numbers). Large surfaces are warm cream and sand so nothing glares. The logo's orange
- * and yellow layers appear as muted accents. Hex equivalents:
- * red #AE2D2F · deep red #942124 · sand #F4E7DD · cream #FAF6F2 · orange #E29858 · yellow #EFCC83.
- * Matched by eye to the published logo, then softened — swap in official values if the brand team provides them.
- *
- * Every colour and font in the app comes from this file. Light values live in @theme so
- * Tailwind generates utilities (bg-paper, text-ink, …); dark mode overrides the same names.
+ * Every monthly target is a destination; the app is the township's signage. Sign green owns the
+ * shell and the direction-sign panels, info blue carries water, sign yellow carries electricity,
+ * an amber diamond carries warnings, and Sime Darby red is kept for the brand mark, the primary
+ * button and "you". Light values live in @theme so Tailwind generates utilities; dark mode is a
+ * night road where the same panels stay bright, like retroreflective sheeting.
  */
 
 @theme {
   --color-*: initial;
 
-  /* Surfaces — warm cream and ivory */
-  --color-paper: oklch(97.6% 0.007 75);
-  --color-paper-2: oklch(99.4% 0.004 75);
-  --color-paper-3: oklch(95% 0.011 70);
-  --color-rule: oklch(90% 0.013 65);
-  --color-rule-2: oklch(93.5% 0.01 70);
+  /* Ground and panels — pale roadside grey-green, near-white panels */
+  --color-paper: oklch(96.4% 0.008 140);
+  --color-paper-2: oklch(99.2% 0.003 140);
+  --color-paper-3: oklch(92.6% 0.011 145);
+  --color-rule: oklch(86.5% 0.014 150);
+  --color-rule-2: oklch(91% 0.01 150);
 
-  /* Text — warm charcoal */
-  --color-ink: oklch(25% 0.015 35);
-  --color-ink-2: oklch(38% 0.018 40);
-  --color-muted: oklch(49% 0.02 45);
+  /* Ink — green-black, like sign legend on white */
+  --color-ink: oklch(22% 0.025 165);
+  --color-ink-2: oklch(34% 0.025 165);
+  --color-muted: oklch(46% 0.02 160);
 
-  /* Brand — heritage red, softened slightly and used as an accent only */
-  --color-brand: oklch(50% 0.165 25);
-  --color-brand-strong: oklch(44% 0.15 25);
-  --color-brand-soft: oklch(94.5% 0.02 45);
-  --color-on-brand: oklch(98.5% 0.006 75);
-  /* Points card — soft sand with a red number, not a red block */
-  --color-hero: oklch(93.6% 0.02 60);
-  --color-on-hero: oklch(25% 0.015 35);
+  /* Sign green — the shell, direction signs, recycling */
+  --color-sign: oklch(45% 0.1 158);
+  --color-sign-strong: oklch(38% 0.09 158);
+  --color-on-sign: oklch(98.6% 0.004 140);
+  --color-road: oklch(28% 0.018 165);
 
-  /* Logo layers — muted orange and yellow */
-  --color-sun: oklch(74% 0.12 60);
-  --color-sun-ink: oklch(54% 0.13 60);
-  --color-sun-soft: oklch(95.5% 0.03 70);
-  --color-gold: oklch(86% 0.1 85);
-  --color-ember: oklch(50% 0.165 25);
+  /* Sime Darby red — brand mark, primary button, "you" */
+  --color-brand: oklch(49% 0.18 25);
+  --color-brand-strong: oklch(43% 0.165 25);
+  --color-brand-soft: oklch(94.5% 0.025 25);
+  --color-on-brand: oklch(98.6% 0.004 140);
 
-  /* Leaf green — recycling, savings, "on target" */
-  --color-leaf: oklch(50% 0.1 152);
-  --color-leaf-fill: oklch(68% 0.1 152);
-  --color-leaf-soft: oklch(95% 0.03 152);
+  /* The one reversed plate per screen (points) */
+  --color-hero: oklch(22% 0.025 165);
+  --color-on-hero: oklch(98.6% 0.004 140);
+  --color-on-hero-2: oklch(84% 0.015 150);
 
-  /* Tracker hues — electricity takes the brand's yellow; water stays blue so it reads as water */
-  --color-power: oklch(50% 0.11 75);
-  --color-power-fill: oklch(84% 0.11 85);
-  --color-power-soft: oklch(96% 0.035 88);
-  --color-water: oklch(50% 0.09 230);
-  --color-water-fill: oklch(70% 0.09 228);
-  --color-water-soft: oklch(95.5% 0.022 228);
+  /* Legacy logo-layer names now map onto the sign set */
+  --color-sun: oklch(84% 0.15 92);
+  --color-sun-ink: oklch(45% 0.09 85);
+  --color-sun-soft: oklch(96% 0.04 95);
+  --color-gold: oklch(84% 0.15 92);
+  --color-ember: oklch(49% 0.18 25);
 
-  /* Warnings use amber so red stays the brand, not the problem colour */
-  --color-alert: oklch(54% 0.13 60);
-  --color-alert-soft: oklch(95.5% 0.03 70);
-  --color-focus: oklch(55% 0.17 25);
-  --color-scrim: oklch(20% 0.02 35 / 0.4);
+  /* Recycling and "good" — sign green family */
+  --color-leaf: oklch(44% 0.1 155);
+  --color-leaf-fill: oklch(45% 0.1 158);
+  --color-leaf-soft: oklch(94.5% 0.03 155);
 
-  /* Type */
-  --font-display: "Bricolage Grotesque Variable", "Geist Variable", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
-  --font-body: "Geist Variable", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", ui-sans-serif, sans-serif;
+  /* Electricity — sign yellow panel with ink legend */
+  --color-power: oklch(45% 0.09 85);
+  --color-power-fill: oklch(84% 0.15 92);
+  --color-power-soft: oklch(96% 0.04 95);
+  --color-on-power: oklch(22% 0.025 165);
 
-  /* Shape */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
+  /* Water — info-sign blue */
+  --color-water: oklch(45% 0.12 250);
+  --color-water-fill: oklch(48% 0.13 250);
+  --color-water-soft: oklch(95% 0.025 245);
+
+  /* Warnings — amber diamond, never red */
+  --color-alert: oklch(50% 0.12 62);
+  --color-alert-fill: oklch(80% 0.16 75);
+  --color-alert-soft: oklch(95.5% 0.045 80);
+  --color-focus: oklch(50% 0.17 25);
+  --color-scrim: oklch(18% 0.02 165 / 0.45);
+
+  /* Type — highway-sign lettering for everything; CJK falls back to system faces */
+  --font-display: "Sign Dot", "Overpass Variable", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", ui-sans-serif, sans-serif;
+  --font-body: "Sign Dot", "Overpass Variable", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", ui-sans-serif, sans-serif;
+
+  /* Shape — sign panels have firm, slightly rounded corners */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
 
   /* Motion */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -80,81 +89,81 @@
   --dur-short: 220ms;
   --dur-long: 420ms;
 
-  --shadow-card: 0 1px 2px oklch(25% 0.015 35 / 0.04), 0 8px 24px -14px oklch(40% 0.05 40 / 0.14);
-  --shadow-lift: 0 1px 2px oklch(25% 0.015 35 / 0.05), 0 12px 28px -16px oklch(40% 0.06 40 / 0.2);
+  --shadow-card: 0 1px 2px oklch(22% 0.025 165 / 0.06);
+  --shadow-lift: 0 1px 2px oklch(22% 0.025 165 / 0.08), 0 10px 24px -14px oklch(22% 0.025 165 / 0.3);
 }
 
-/* Dark mode: system preference unless the user picked light, or an explicit dark choice. */
+/* Night road: dark ground, panels keep their sign colours and read like reflective sheeting. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --color-paper: oklch(19% 0.012 40);
-    --color-paper-2: oklch(23% 0.014 40);
-    --color-paper-3: oklch(27% 0.016 40);
-    --color-rule: oklch(33% 0.016 40);
-    --color-rule-2: oklch(28% 0.014 40);
-    --color-ink: oklch(93% 0.008 70);
-    --color-ink-2: oklch(83% 0.012 60);
-    --color-muted: oklch(71% 0.016 55);
-    --color-brand: oklch(70% 0.12 25);
-    --color-brand-strong: oklch(76% 0.1 25);
-    --color-brand-soft: oklch(29% 0.035 35);
-    --color-on-brand: oklch(19% 0.012 40);
-    --color-hero: oklch(26% 0.02 45);
-    --color-on-hero: oklch(93% 0.008 70);
-    --color-sun: oklch(72% 0.1 60);
-    --color-sun-ink: oklch(78% 0.1 65);
-    --color-sun-soft: oklch(29% 0.035 60);
-    --color-gold: oklch(80% 0.09 85);
-    --color-ember: oklch(52% 0.13 25);
-    --color-leaf: oklch(76% 0.1 152);
-    --color-leaf-fill: oklch(64% 0.1 152);
-    --color-leaf-soft: oklch(27% 0.035 152);
-    --color-power: oklch(84% 0.1 88);
-    --color-power-fill: oklch(74% 0.1 85);
-    --color-power-soft: oklch(29% 0.035 85);
-    --color-water: oklch(76% 0.08 228);
-    --color-water-fill: oklch(62% 0.08 228);
-    --color-water-soft: oklch(27% 0.03 228);
-    --color-alert: oklch(78% 0.11 62);
-    --color-alert-soft: oklch(29% 0.04 60);
+    --color-paper: oklch(17% 0.014 165);
+    --color-paper-2: oklch(21% 0.016 165);
+    --color-paper-3: oklch(26% 0.018 165);
+    --color-rule: oklch(34% 0.018 165);
+    --color-rule-2: oklch(28% 0.016 165);
+    --color-ink: oklch(95% 0.006 140);
+    --color-ink-2: oklch(85% 0.012 145);
+    --color-muted: oklch(72% 0.016 150);
+    --color-sign: oklch(47% 0.1 158);
+    --color-sign-strong: oklch(76% 0.11 158);
+    --color-road: oklch(12% 0.01 165);
+    --color-brand: oklch(54% 0.18 25);
+    --color-brand-strong: oklch(49% 0.17 25);
+    --color-brand-soft: oklch(28% 0.05 25);
+    --color-on-brand: oklch(98.6% 0.004 140);
+    --color-hero: oklch(95% 0.006 140);
+    --color-on-hero: oklch(17% 0.014 165);
+    --color-on-hero-2: oklch(38% 0.02 160);
+    --color-sun-ink: oklch(84% 0.12 92);
+    --color-sun-soft: oklch(28% 0.04 92);
+    --color-leaf: oklch(78% 0.11 155);
+    --color-leaf-fill: oklch(47% 0.1 158);
+    --color-leaf-soft: oklch(27% 0.04 158);
+    --color-power: oklch(86% 0.13 92);
+    --color-power-soft: oklch(28% 0.04 92);
+    --color-water: oklch(78% 0.09 245);
+    --color-water-fill: oklch(50% 0.13 250);
+    --color-water-soft: oklch(27% 0.04 250);
+    --color-alert: oklch(82% 0.13 75);
+    --color-alert-soft: oklch(29% 0.05 75);
     --color-focus: oklch(74% 0.13 25);
-    --shadow-card: 0 1px 2px oklch(10% 0.02 40 / 0.4);
-    --shadow-lift: 0 1px 2px oklch(10% 0.02 40 / 0.5);
+    --shadow-card: 0 1px 2px oklch(5% 0.01 165 / 0.5);
+    --shadow-lift: 0 1px 2px oklch(5% 0.01 165 / 0.6);
   }
 }
 
 :root[data-theme="dark"] {
-  --color-paper: oklch(19% 0.012 40);
-  --color-paper-2: oklch(23% 0.014 40);
-  --color-paper-3: oklch(27% 0.016 40);
-  --color-rule: oklch(33% 0.016 40);
-  --color-rule-2: oklch(28% 0.014 40);
-  --color-ink: oklch(93% 0.008 70);
-  --color-ink-2: oklch(83% 0.012 60);
-  --color-muted: oklch(71% 0.016 55);
-  --color-brand: oklch(70% 0.12 25);
-  --color-brand-strong: oklch(76% 0.1 25);
-  --color-brand-soft: oklch(29% 0.035 35);
-  --color-on-brand: oklch(19% 0.012 40);
-  --color-hero: oklch(26% 0.02 45);
-  --color-on-hero: oklch(93% 0.008 70);
-  --color-sun: oklch(72% 0.1 60);
-  --color-sun-ink: oklch(78% 0.1 65);
-  --color-sun-soft: oklch(29% 0.035 60);
-  --color-gold: oklch(80% 0.09 85);
-  --color-ember: oklch(52% 0.13 25);
-  --color-leaf: oklch(76% 0.1 152);
-  --color-leaf-fill: oklch(64% 0.1 152);
-  --color-leaf-soft: oklch(27% 0.035 152);
-  --color-power: oklch(84% 0.1 88);
-  --color-power-fill: oklch(74% 0.1 85);
-  --color-power-soft: oklch(29% 0.035 85);
-  --color-water: oklch(76% 0.08 228);
-  --color-water-fill: oklch(62% 0.08 228);
-  --color-water-soft: oklch(27% 0.03 228);
-  --color-alert: oklch(78% 0.11 62);
-  --color-alert-soft: oklch(29% 0.04 60);
+  --color-paper: oklch(17% 0.014 165);
+  --color-paper-2: oklch(21% 0.016 165);
+  --color-paper-3: oklch(26% 0.018 165);
+  --color-rule: oklch(34% 0.018 165);
+  --color-rule-2: oklch(28% 0.016 165);
+  --color-ink: oklch(95% 0.006 140);
+  --color-ink-2: oklch(85% 0.012 145);
+  --color-muted: oklch(72% 0.016 150);
+  --color-sign: oklch(47% 0.1 158);
+  --color-sign-strong: oklch(76% 0.11 158);
+  --color-road: oklch(12% 0.01 165);
+  --color-brand: oklch(54% 0.18 25);
+  --color-brand-strong: oklch(49% 0.17 25);
+  --color-brand-soft: oklch(28% 0.05 25);
+  --color-on-brand: oklch(98.6% 0.004 140);
+  --color-hero: oklch(95% 0.006 140);
+  --color-on-hero: oklch(17% 0.014 165);
+  --color-on-hero-2: oklch(38% 0.02 160);
+  --color-sun-ink: oklch(84% 0.12 92);
+  --color-sun-soft: oklch(28% 0.04 92);
+  --color-leaf: oklch(78% 0.11 155);
+  --color-leaf-fill: oklch(47% 0.1 158);
+  --color-leaf-soft: oklch(27% 0.04 158);
+  --color-power: oklch(86% 0.13 92);
+  --color-power-soft: oklch(28% 0.04 92);
+  --color-water: oklch(78% 0.09 245);
+  --color-water-fill: oklch(50% 0.13 250);
+  --color-water-soft: oklch(27% 0.04 250);
+  --color-alert: oklch(82% 0.13 75);
+  --color-alert-soft: oklch(29% 0.05 75);
   --color-focus: oklch(74% 0.13 25);
-  --shadow-card: 0 1px 2px oklch(10% 0.02 40 / 0.4);
-  --shadow-lift: 0 1px 2px oklch(10% 0.02 40 / 0.5);
+  --shadow-card: 0 1px 2px oklch(5% 0.01 165 / 0.5);
+  --shadow-lift: 0 1px 2px oklch(5% 0.01 165 / 0.6);
 }

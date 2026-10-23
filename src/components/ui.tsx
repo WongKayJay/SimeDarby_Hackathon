@@ -9,8 +9,8 @@ type Variant = 'primary' | 'secondary' | 'ghost' | 'danger'
 
 const variants: Record<Variant, string> = {
   primary: 'bg-brand text-on-brand hover:bg-brand-strong',
-  secondary: 'bg-paper-2 text-ink border border-rule hover:bg-paper-3',
-  ghost: 'text-brand hover:bg-brand-soft',
+  secondary: 'bg-paper-2 text-ink border border-rule hover:border-ink-2 hover:bg-paper-3',
+  ghost: 'text-sign-strong hover:bg-leaf-soft',
   danger: 'bg-paper-2 text-alert border border-rule hover:bg-alert-soft',
 }
 
@@ -28,7 +28,7 @@ export function Button({ variant = 'primary', size = 'md', loading, icon, classN
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       className={cx(
-        'inline-flex items-center justify-center gap-2 rounded-full font-medium no-wrap select-none',
+        'inline-flex items-center justify-center gap-2 rounded-md font-bold no-wrap select-none',
         'transition-[background-color,transform] duration-(--dur-micro) ease-out active:translate-y-px',
         'disabled:cursor-not-allowed disabled:opacity-50 disabled:active:translate-y-0',
         size === 'md' ? 'min-h-11 px-5 text-[0.95rem]' : 'min-h-9 px-3.5 text-sm',
@@ -49,7 +49,7 @@ export function IconButton({ label, className, children, ...rest }: ButtonHTMLAt
       aria-label={label}
       title={label}
       className={cx(
-        'inline-grid size-11 place-items-center rounded-full text-ink-2 hover:bg-paper-3',
+        'inline-grid size-11 place-items-center rounded-md text-ink-2 hover:bg-paper-3',
         'transition-colors duration-(--dur-micro) ease-out',
         className,
       )}
@@ -70,13 +70,13 @@ export function Spinner({ className }: { className?: string }) {
 }
 
 export function Card({ className, children, as: Tag = 'section' }: { className?: string; children: ReactNode; as?: 'section' | 'div' | 'article' | 'li' }) {
-  return <Tag className={cx('rounded-lg bg-paper-2 p-6 shadow-card sm:p-7', className)}>{children}</Tag>
+  return <Tag className={cx('rounded-lg border border-rule-2 bg-paper-2 p-5 shadow-card sm:p-6', className)}>{children}</Tag>
 }
 
 export function SectionTitle({ children, action }: { children: ReactNode; action?: ReactNode }) {
   return (
     <div className="mb-5 flex items-center justify-between gap-3">
-      <h2 className="text-lg font-semibold">{children}</h2>
+      <h2 className="text-lg">{children}</h2>
       {action}
     </div>
   )
@@ -86,7 +86,7 @@ export function PageHeader({ title, subtitle, action }: { title: string; subtitl
   return (
     <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
       <div className="min-w-0">
-        <h1 className="text-[1.875rem] font-semibold sm:text-[2.25rem]">{title}</h1>
+        <h1 className="text-[1.875rem] sm:text-[2.25rem]">{title}</h1>
         {subtitle && <p className="mt-2 text-muted">{subtitle}</p>}
       </div>
       {action}
@@ -94,18 +94,36 @@ export function PageHeader({ title, subtitle, action }: { title: string; subtitl
   )
 }
 
-/**
- * The Sime Darby logo's layered edge (yellow → orange → red), drawn as three thin arcs in a card corner.
- * The parent needs `relative overflow-hidden`; content above it needs `relative`.
- */
-export function BrandLayers({ className }: { className?: string }) {
+/** The Sime Darby brand plate: a small red square and the developer's name, like the sponsor plate on a township sign. */
+export function BrandPlate({ className }: { className?: string }) {
   return (
-    <div aria-hidden className={cx('pointer-events-none absolute -right-24 -top-24 size-48 sm:-right-20 sm:-top-20 sm:size-56', className)}>
-      <span className="absolute inset-0 rounded-full border-[7px] border-gold" />
-      <span className="absolute inset-[7px] rounded-full border-[7px] border-sun" />
-      <span className="absolute inset-[14px] rounded-full border-[7px] border-ember" />
-    </div>
+    <span className={cx('inline-flex items-center gap-2 text-xs font-bold', className)}>
+      <span aria-hidden className="size-3 rounded-[2px] bg-brand" />
+      Sime Darby Property
+    </span>
   )
+}
+
+/** The amber warning diamond used for every alert. */
+export function WarnDiamond({ size = 'md', className }: { size?: 'sm' | 'md'; className?: string }) {
+  return (
+    <span
+      aria-hidden
+      className={cx(
+        'inline-block shrink-0 rotate-45 rounded-[3px] border-2 border-ink bg-alert-fill',
+        size === 'sm' ? 'size-3' : 'size-5',
+        className,
+      )}
+    />
+  )
+}
+
+/**
+ * A direction-sign panel: solid sign colour, white legend and the inset white border rule.
+ * Tones map to the tracker colours (sign green, info blue, sign yellow).
+ */
+export function SignPanel({ tone = 'leaf', className, children }: { tone?: Tone; className?: string; children: ReactNode }) {
+  return <div className={cx('sign-rule rounded-lg', panels[tone], className)}>{children}</div>
 }
 
 /** Vertical rhythm for a page: generous separation between groups. */
@@ -119,7 +137,17 @@ const fills: Record<Tone, string> = {
   leaf: 'bg-leaf-fill',
   power: 'bg-power-fill',
   water: 'bg-water-fill',
-  alert: 'bg-sun',
+  alert: 'bg-alert-fill',
+}
+
+/** Solid sign colours with their legend colour, for SignPanel and IconChip. */
+const panels: Record<Tone, string> = {
+  brand: 'bg-brand text-on-brand',
+  sun: 'bg-sun text-on-power',
+  leaf: 'bg-sign text-on-sign',
+  power: 'bg-power-fill text-on-power [--color-on-sign:var(--color-on-power)]',
+  water: 'bg-water-fill text-on-sign',
+  alert: 'bg-alert-fill text-on-power [--color-on-sign:var(--color-on-power)]',
 }
 
 /**
@@ -149,17 +177,17 @@ export function Progress({
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(v * 100)}
-        className="h-2.5 overflow-hidden rounded-full bg-paper-3"
+        className="h-2.5 overflow-hidden rounded-[3px] bg-paper-3"
       >
         <div
-          className={cx('h-full origin-left rounded-full transition-transform duration-(--dur-long) ease-out', fills[tone])}
+          className={cx('h-full origin-left rounded-[3px] transition-transform duration-(--dur-long) ease-out', fills[tone])}
           style={{ transform: `scaleX(${v})` }}
         />
       </div>
       {p !== undefined && (
         <span
           aria-hidden
-          className="pointer-events-none absolute -top-1 h-[1.125rem] w-0.5 -translate-x-1/2 rounded-full bg-ink-2"
+          className="pointer-events-none absolute -top-1 h-[1.125rem] w-[3px] -translate-x-1/2 rounded-[1px] bg-ink"
           style={{ left: `${p * 100}%` }}
         />
       )}
@@ -209,7 +237,7 @@ export function CountUp({ value, format, className }: { value: number; format: (
 }
 
 const softs: Record<Tone, string> = {
-  brand: 'bg-brand-soft text-brand',
+  brand: 'bg-brand text-on-brand',
   sun: 'bg-sun-soft text-sun-ink',
   leaf: 'bg-leaf-soft text-leaf',
   power: 'bg-power-soft text-power',
@@ -219,14 +247,14 @@ const softs: Record<Tone, string> = {
 
 export function Badge({ tone = 'brand', children, className }: { tone?: Tone; children: ReactNode; className?: string }) {
   return (
-    <span className={cx('inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium no-wrap', softs[tone], className)}>
+    <span className={cx('inline-flex items-center gap-1 rounded-sm px-2 py-0.5 text-xs font-bold no-wrap', softs[tone], className)}>
       {children}
     </span>
   )
 }
 
 export function IconChip({ tone, children, className }: { tone: Tone; children: ReactNode; className?: string }) {
-  return <span className={cx('inline-grid size-10 shrink-0 place-items-center rounded-md', softs[tone], className)}>{children}</span>
+  return <span className={cx('inline-grid size-10 shrink-0 place-items-center rounded-md', panels[tone], className)}>{children}</span>
 }
 
 /** Segmented control for switching views. Rendered as buttons so taps never scroll the page. */
@@ -243,7 +271,7 @@ export function Segmented<T extends string>({
 }) {
   return (
     <div role="tablist" aria-label={label} className="mb-8 flex">
-      <div className="flex w-full gap-1 rounded-full bg-paper-3 p-1 sm:w-auto">
+      <div className="flex w-full gap-1 rounded-md bg-paper-3 p-1 sm:w-auto">
         {options.map((o) => {
           const active = o.value === value
           return (
@@ -253,9 +281,9 @@ export function Segmented<T extends string>({
               aria-selected={active}
               onClick={() => onChange(o.value)}
               className={cx(
-                'inline-flex min-h-9 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full px-3 text-sm font-medium no-wrap sm:flex-none sm:px-4',
+                'inline-flex min-h-10 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-sm px-3 text-sm font-bold no-wrap sm:flex-none sm:px-4',
                 'transition-colors duration-(--dur-micro) ease-out',
-                active ? 'bg-paper-2 text-ink shadow-card' : 'text-muted hover:text-ink',
+                active ? 'bg-sign text-on-sign' : 'text-ink-2 hover:bg-paper-2',
               )}
             >
               {o.icon && <span className="max-sm:hidden">{o.icon}</span>}
@@ -313,7 +341,7 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
 export function Field({ label, hint, error, children }: { label: string; hint?: string; error?: string; children: ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-1.5 flex items-baseline justify-between gap-2 text-sm font-medium">
+      <span className="mb-1.5 flex items-baseline justify-between gap-2 text-sm font-semibold">
         {label}
         {hint && <span className="font-normal text-muted">{hint}</span>}
       </span>

@@ -94,7 +94,7 @@ function ChallengeCard({ c }: { c: Challenge }) {
         })}
       </ol>
       {sorted.length > shown.length || showAll ? (
-        <button onClick={() => setShowAll(!showAll)} className="mt-3 min-h-10 self-start text-sm font-medium text-brand hover:underline">
+        <button onClick={() => setShowAll(!showAll)} className="mt-3 min-h-10 self-start text-sm font-semibold text-sign-strong hover:underline">
           {showAll ? t('challenge.showTop') : t('challenge.showAll', { n: sorted.length })}
         </button>
       ) : null}
@@ -159,7 +159,7 @@ function CreateChallenge({ open, onClose }: { open: boolean; onClose: () => void
           <input className={inputClass} value={name} onChange={(e) => setName(e.target.value)} placeholder={t('challenge.namePlaceholder')} />
         </Field>
         <fieldset>
-          <legend className="mb-1.5 text-sm font-medium">{t('challenge.metric')}</legend>
+          <legend className="mb-1.5 text-sm font-semibold">{t('challenge.metric')}</legend>
           <div className="flex flex-wrap gap-2">
             {(Object.keys(METRIC) as ChallengeMetric[]).map((m) => (
               <button
@@ -168,8 +168,8 @@ function CreateChallenge({ open, onClose }: { open: boolean; onClose: () => void
                 aria-pressed={metric === m}
                 onClick={() => setMetric(m)}
                 className={cx(
-                  'min-h-10 rounded-full border px-4 text-sm font-medium no-wrap',
-                  metric === m ? 'border-brand bg-brand-soft text-brand' : 'border-rule hover:bg-paper-3',
+                  'min-h-10 rounded-md border px-4 text-sm font-semibold no-wrap',
+                  metric === m ? 'border-sign bg-leaf-soft text-sign-strong' : 'border-rule hover:bg-paper-3',
                 )}
               >
                 {t(`track.${m}`)}
@@ -181,16 +181,16 @@ function CreateChallenge({ open, onClose }: { open: boolean; onClose: () => void
           <input className={inputClass} value={goal} onChange={(e) => setGoal(e.target.value)} placeholder={t('challenge.goalPlaceholder')} />
         </Field>
         <fieldset>
-          <legend className="mb-1.5 text-sm font-medium">{t('challenge.areas')}</legend>
+          <legend className="mb-1.5 text-sm font-semibold">{t('challenge.areas')}</legend>
           <div className="space-y-4">
             {[...new Set(AREAS.map((a) => a.township))].map((township) => (
               <div key={township}>
-                <p className="px-2 pb-1 text-xs font-medium uppercase tracking-wide text-muted">{township}</p>
+                <p className="px-2 pb-1 text-xs font-semibold uppercase tracking-wide text-muted">{township}</p>
                 {AREAS.filter((a) => a.township === township).map((a) => (
                   <label key={a.name} className="flex min-h-11 cursor-pointer items-center gap-3 rounded-sm px-2 hover:bg-paper-3">
                     <input
                       type="checkbox"
-                      className="size-5 accent-(--color-brand)"
+                      className="size-5 accent-(--color-sign)"
                       checked={areas.includes(a.name)}
                       onChange={(e) => setAreas((prev) => (e.target.checked ? [...prev, a.name] : prev.filter((x) => x !== a.name)))}
                     />
@@ -251,7 +251,7 @@ export default function Community() {
       {tab === 'challenges' && (
         <>
           <p className="mb-6 flex items-center gap-2 text-sm text-muted">
-            <ShieldCheck size={16} className="shrink-0 text-brand" aria-hidden />
+            <ShieldCheck size={16} className="shrink-0 text-sign" aria-hidden />
             {t('challenge.privacy')}
           </p>
           <ul className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8 xl:grid-cols-3">

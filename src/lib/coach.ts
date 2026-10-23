@@ -354,11 +354,12 @@ function starterFollowUps(c: CoachContext): FollowUp[] {
 }
 
 /** One short sentence for the home screen: the single most useful thing right now, and where to act on it. */
-export function homeInsight(c: CoachContext): { text: string; to: string } {
+export function homeInsight(c: CoachContext, opts: { skipAlerts?: boolean } = {}): { text: string; to: string } {
   const t = makeT(c.lang)
   const { alerts, electricity: e, recycling: r } = c.s
   const kwh = (v: number) => `${formatNumber(Math.abs(v), c.lang)} ${t('common.kwh')}`
-  if (alerts.length) return { text: t('insight.leak', { date: formatDate(alerts[0].date, c.lang) }), to: '/track/water' }
+  // Home shows a leak as its own warning row, so it can ask for the next most useful thing instead.
+  if (alerts.length && !opts.skipAlerts) return { text: t('insight.leak', { date: formatDate(alerts[0].date, c.lang) }), to: '/track/water' }
   if (e.onTrack === false && e.projected !== undefined)
     return { text: t('insight.elecOver', { v: kwh(e.projected - e.target) }), to: '/track/electricity' }
   if (r.progress < 0.5)

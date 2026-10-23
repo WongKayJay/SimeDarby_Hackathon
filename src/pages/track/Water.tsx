@@ -1,7 +1,7 @@
-import { CircleCheck, Droplet, TriangleAlert } from 'lucide-react'
+import { CircleCheck, Droplet } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { TipList } from '../../components/TipList'
-import { Button, Card, pageStack } from '../../components/ui'
+import { Button, Card, pageStack, WarnDiamond } from '../../components/ui'
 import { UtilityDaily, UtilityOverview, UtilityTarget, UtilityTrend, WhatIf } from '../../components/Utility'
 import { WATER_TIPS } from '../../data/tips'
 import { formatDate, formatNumber } from '../../lib/dates'
@@ -20,9 +20,9 @@ export default function Water() {
         <UtilityOverview {...props} />
 
         {alert ? (
-          <section className="flex flex-col rounded-lg bg-alert-soft p-6 sm:p-7" role="alert">
+          <section className="flex flex-col rounded-lg border border-alert-fill bg-alert-soft p-6 sm:p-7" role="alert">
             <p className="flex items-center gap-2 font-semibold text-alert">
-              <TriangleAlert size={20} aria-hidden />
+              <WarnDiamond />
               {t('water.alertTitle', { date: formatDate(alert.date, lang) })}
             </p>
             <p className="mt-3 text-ink-2 num">

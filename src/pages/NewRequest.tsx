@@ -86,31 +86,31 @@ export default function NewRequest() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <Link to="/services" className="mb-3 inline-flex min-h-11 items-center gap-2 font-medium text-brand">
+      <Link to="/services" className="mb-3 inline-flex min-h-11 items-center gap-2 font-semibold text-sign-strong">
         <ArrowLeft size={18} /> {t('nav.services')}
       </Link>
       <PageHeader title={t('services.new')} />
       <Card>
         <form onSubmit={submit} className="space-y-7" noValidate>
           <fieldset>
-            <legend className="mb-2 text-sm font-medium">{t('req.category')}</legend>
+            <legend className="mb-2 text-sm font-semibold">{t('req.category')}</legend>
             <div className="grid gap-2 sm:grid-cols-2">
               {CATEGORIES.map((c) => (
                 <label
                   key={c}
                   className={cx(
                     'flex min-h-12 cursor-pointer items-center gap-3 rounded-md border px-3.5 py-2.5',
-                    category === c ? 'border-brand bg-brand-soft' : 'border-rule hover:bg-paper-3',
+                    category === c ? 'border-sign bg-leaf-soft' : 'border-rule hover:bg-paper-3',
                   )}
                 >
                   <input
                     type="radio"
                     name="category"
-                    className="size-4 accent-(--color-brand)"
+                    className="size-4 accent-(--color-sign)"
                     checked={category === c}
                     onChange={() => setCategory(c)}
                   />
-                  <span className="font-medium">{t(`req.cat.${c}`)}</span>
+                  <span className="font-semibold">{t(`req.cat.${c}`)}</span>
                 </label>
               ))}
             </div>
@@ -138,7 +138,7 @@ export default function NewRequest() {
           </Field>
 
           <div>
-            <p className="mb-1.5 flex items-baseline justify-between text-sm font-medium">
+            <p className="mb-1.5 flex items-baseline justify-between text-sm font-semibold">
               {t('req.photo')} <span className="font-normal text-muted">{t('req.photoOptional')}</span>
             </p>
             {photo ? (
@@ -152,7 +152,7 @@ export default function NewRequest() {
               <button
                 type="button"
                 onClick={() => fileRef.current?.click()}
-                className="flex min-h-20 w-full items-center justify-center gap-2 rounded-md border border-dashed border-rule text-muted hover:border-brand hover:text-brand"
+                className="flex min-h-20 w-full items-center justify-center gap-2 rounded-md border border-dashed border-rule text-muted hover:border-brand hover:text-sign-strong"
               >
                 <ImagePlus size={20} aria-hidden /> {t('req.photo')}
               </button>

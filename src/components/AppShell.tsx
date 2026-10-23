@@ -25,14 +25,14 @@ const EXTRA: NavItem[] = [
   { to: '/settings', key: 'nav.settings', icon: <Settings size={22} /> },
 ]
 
-function Wordmark() {
+function Wordmark({ onSign = false }: { onSign?: boolean }) {
   const { t } = useApp()
   return (
     <span className="flex items-center gap-2.5">
       <img src={`${import.meta.env.BASE_URL}icon.svg`} alt="" width={32} height={32} className="size-8 rounded-sm" />
       <span className="leading-tight">
-        <span className="block font-display text-lg font-semibold tracking-tight">{t('app.name')}</span>
-        <span className="block text-xs text-muted">{t('app.township')}</span>
+        <span className="legend block font-display text-lg">{t('app.name')}</span>
+        <span className={cx('block text-xs', onSign ? 'text-on-sign/80' : 'text-muted')}>{t('app.township')}</span>
       </span>
     </span>
   )
@@ -46,9 +46,9 @@ export function AppShell() {
   return (
     <div className="min-h-dvh">
       {/* Desktop side rail */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-rule bg-paper-2 px-4 py-6 lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col bg-sign px-4 py-6 text-on-sign lg:flex">
         <div className="px-2">
-          <Wordmark />
+          <Wordmark onSign />
         </div>
         <nav aria-label="Main" className="mt-8 flex flex-col gap-1">
           {[...MAIN, ...EXTRA].map((item) => (
@@ -56,9 +56,9 @@ export function AppShell() {
               key={item.to}
               to={item.to}
               className={cx(
-                'flex min-h-11 items-center gap-3 rounded-md px-3 font-medium no-wrap',
+                'flex min-h-11 items-center gap-3 rounded-md px-3 font-semibold no-wrap',
                 'transition-colors duration-(--dur-micro) ease-out',
-                isActive(item.to) ? 'bg-brand-soft text-brand' : 'text-ink-2 hover:bg-paper-3',
+                isActive(item.to) ? 'bg-on-sign text-sign' : 'text-on-sign/90 hover:bg-road/30',
               )}
             >
               {item.icon}
@@ -66,29 +66,29 @@ export function AppShell() {
             </NavLink>
           ))}
         </nav>
-        <NavLink to="/rewards" className="mt-auto rounded-md bg-brand-soft p-4 transition-colors duration-(--dur-micro) ease-out hover:bg-sun-soft">
-          <span className="block text-sm text-muted">{t('home.points')}</span>
-          <span className="font-display text-2xl font-semibold text-brand num">{formatNumber(summaries.balance, lang)}</span>
-          <span className="ml-1 text-sm text-muted">{t('common.pts')}</span>
+        <NavLink to="/rewards" className="sign-rule mt-auto rounded-md bg-road/35 p-5 transition-colors duration-(--dur-micro) ease-out hover:bg-road/55">
+          <span className="block text-sm text-on-sign/80">{t('home.points')}</span>
+          <span className="legend font-display text-2xl num">{formatNumber(summaries.balance, lang)}</span>
+          <span className="ml-1 text-sm text-on-sign/80">{t('common.pts')}</span>
         </NavLink>
       </aside>
 
       {/* Mobile top bar */}
-      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-rule-2 bg-paper/95 px-4 py-2 backdrop-blur lg:hidden">
+      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-rule bg-paper-2 px-4 py-2 lg:hidden">
         <Wordmark />
         <div className="flex items-center">
           <NavLink
             to="/coach"
             aria-label={t('nav.coach')}
             title={t('nav.coach')}
-            className="grid size-11 place-items-center rounded-full text-ink-2 hover:bg-paper-3"
+            className="grid size-11 place-items-center rounded-md text-ink-2 hover:bg-paper-3"
           >
             <MessagesSquare size={22} />
           </NavLink>
           <NavLink
             to="/settings"
             aria-label={t('nav.settings')}
-            className="ml-1 grid size-10 place-items-center rounded-full bg-brand-soft font-display font-semibold text-brand"
+            className="ml-1 grid size-10 place-items-center rounded-md bg-sign font-display font-extrabold text-on-sign"
           >
             {state.profile.name.charAt(0)}
           </NavLink>
@@ -111,12 +111,12 @@ export function AppShell() {
               key={item.to}
               to={item.to}
               aria-current={active ? 'page' : undefined}
-              className={cx('flex min-w-0 flex-col items-center gap-0.5 pb-1 text-[0.7rem] font-medium', active ? 'text-brand' : 'text-muted')}
+              className={cx('flex min-w-0 flex-col items-center gap-0.5 pb-1 text-[0.7rem] font-semibold', active ? 'text-sign-strong' : 'text-muted')}
             >
               <span
                 className={cx(
-                  'grid h-8 w-14 place-items-center rounded-full transition-colors duration-(--dur-short) ease-out',
-                  active && 'bg-brand-soft',
+                  'grid h-8 w-14 place-items-center rounded-md transition-colors duration-(--dur-short) ease-out',
+                  active && 'bg-sign text-on-sign',
                 )}
               >
                 {item.icon}

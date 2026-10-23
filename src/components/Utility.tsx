@@ -42,7 +42,7 @@ export function UtilityOverview({ u, tone, unit, digits }: Props) {
             <span className="text-muted">{unit}</span>
           </p>
           {u.changeVsLast !== undefined && (
-            <p className={cx('mt-3 flex items-center gap-1.5 text-sm font-medium', down ? 'text-leaf' : 'text-alert')}>
+            <p className={cx('mt-3 flex items-center gap-1.5 text-sm font-semibold', down ? 'text-leaf' : 'text-alert')}>
               {down ? <TrendingDown size={16} aria-hidden /> : <TrendingUp size={16} aria-hidden />}
               {t(down ? 'util.changeDown' : 'util.changeUp', { p: `${formatNumber(Math.abs(u.changeVsLast) * 100, lang)}%` })}
             </p>
@@ -99,7 +99,7 @@ export function UtilityTarget({ kind, u, unit, digits }: Props) {
       <CountUp value={u.target} format={fmt} className="block font-display text-[2rem] font-semibold leading-none" />
       <p className="mt-3 text-sm text-muted num">{t('util.targetBody', { avg: fmt(u.baseline) })}</p>
       {gap !== undefined && (
-        <p className={cx('mt-1 text-sm font-medium num', gap >= 0 ? 'text-leaf' : 'text-alert')}>
+        <p className={cx('mt-1 text-sm font-semibold num', gap >= 0 ? 'text-leaf' : 'text-alert')}>
           {gap >= 0 ? t('util.headroom', { v: fmt(gap) }) : t('util.over', { v: fmt(-gap) })}
         </p>
       )}
@@ -111,8 +111,8 @@ export function UtilityTarget({ kind, u, unit, digits }: Props) {
             aria-pressed={p === pct}
             onClick={() => dispatch({ type: 'setTarget', kind, pct: p })}
             className={cx(
-              'min-h-11 flex-1 rounded-full border text-sm font-medium no-wrap num transition-colors duration-(--dur-micro) ease-out sm:flex-none sm:px-5',
-              p === pct ? 'border-brand bg-brand-soft text-brand' : 'border-rule hover:bg-paper-3',
+              'min-h-11 flex-1 rounded-md border text-sm font-semibold no-wrap num transition-colors duration-(--dur-micro) ease-out sm:flex-none sm:px-5',
+              p === pct ? 'border-sign bg-leaf-soft text-sign-strong' : 'border-rule hover:bg-paper-3',
             )}
           >
             {t('util.below', { pct: p })}
@@ -121,11 +121,11 @@ export function UtilityTarget({ kind, u, unit, digits }: Props) {
       </div>
 
       <div className="mt-8 border-t border-rule-2 pt-6">
-        <p className="font-medium">{t('util.pointsTitle')}</p>
+        <p className="font-semibold">{t('util.pointsTitle')}</p>
         <p className="mt-1 text-sm text-muted">{t('util.pointsBody', { base: UTILITY_POINTS[kind].base })}</p>
         <div className="mt-4 flex flex-wrap gap-2">
           <Badge tone="leaf">{t('util.monthsOnTarget', { n: onTarget })}</Badge>
-          {earned[0] && <Badge tone="brand">{t('util.lastEarned', { n: earned[0].amount, month: formatMonth(earned[0].note, lang) })}</Badge>}
+          {earned[0] && <Badge tone="leaf">{t('util.lastEarned', { n: earned[0].amount, month: formatMonth(earned[0].note, lang) })}</Badge>}
         </div>
       </div>
     </Card>

@@ -77,7 +77,7 @@ export function ScanSheet({ open, onClose }: { open: boolean; onClose: () => voi
     <Sheet open={open} onClose={onClose} title={t('scan.title')}>
       {step === 'station' && (
         <div>
-          <p className="font-medium">{t('scan.step1')}</p>
+          <p className="font-semibold">{t('scan.step1')}</p>
           <p className="mt-1 text-sm text-muted">{t('scan.cameraNote')}</p>
           <ul className="mt-4 space-y-2">
             {state.stations.map((s) => (
@@ -87,11 +87,11 @@ export function ScanSheet({ open, onClose }: { open: boolean; onClose: () => voi
                     setStation(s)
                     setStep('material')
                   }}
-                  className="flex min-h-14 w-full items-center gap-3 rounded-md border border-rule bg-paper-2 px-4 py-3 text-left hover:border-brand hover:bg-brand-soft"
+                  className="flex min-h-14 w-full items-center gap-3 rounded-md border border-rule bg-paper-2 px-4 py-3 text-left hover:border-sign hover:bg-leaf-soft"
                 >
-                  <MapPin size={20} className="shrink-0 text-brand" aria-hidden />
+                  <MapPin size={20} className="shrink-0 text-sign" aria-hidden />
                   <span className="min-w-0 flex-1">
-                    <span className="block font-medium">{s.name}</span>
+                    <span className="block font-semibold">{s.name}</span>
                     <span className="block text-sm text-muted">{s.code}</span>
                   </span>
                 </button>
@@ -104,7 +104,7 @@ export function ScanSheet({ open, onClose }: { open: boolean; onClose: () => voi
       {step === 'material' && (
         <div>
           <p className="text-sm text-muted">{station?.name}</p>
-          <p className="mt-1 font-medium">{t('scan.step2')}</p>
+          <p className="mt-1 font-semibold">{t('scan.step2')}</p>
           <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
             {MATERIALS.map((m) => (
               <button
@@ -120,7 +120,7 @@ export function ScanSheet({ open, onClose }: { open: boolean; onClose: () => voi
               >
                 <MaterialIcon material={m} />
                 <span>
-                  <span className="block font-medium">{t(`material.${m}`)}</span>
+                  <span className="block font-semibold">{t(`material.${m}`)}</span>
                   <span className="block text-xs text-muted num">
                     {POINTS_PER_KG[m]} {t('common.pts')}/{t('common.kg')}
                   </span>
@@ -133,8 +133,8 @@ export function ScanSheet({ open, onClose }: { open: boolean; onClose: () => voi
 
       {step === 'weighing' && (
         <div className="flex flex-col items-center py-10 text-center" role="status">
-          <Scale size={40} className="text-brand" aria-hidden />
-          <p className="mt-4 flex items-center gap-2 font-medium">
+          <Scale size={40} className="text-sign" aria-hidden />
+          <p className="mt-4 flex items-center gap-2 font-semibold">
             <Spinner /> {t('scan.weighing')}
           </p>
         </div>
@@ -147,7 +147,7 @@ export function ScanSheet({ open, onClose }: { open: boolean; onClose: () => voi
             <p className="mt-3 font-display text-2xl font-semibold num">
               {t('scan.weighed', { kg, material: t(`material.${material}`).toLowerCase() })}
             </p>
-            <p className="mt-1 font-medium text-leaf num">{t('scan.earn', { n: pointsForDeposit(material, weight) })}</p>
+            <p className="mt-1 font-semibold text-leaf num">{t('scan.earn', { n: pointsForDeposit(material, weight) })}</p>
           </div>
           <p className="mt-3 text-sm text-muted">{t('scan.verifyNote')}</p>
           <div className="mt-5 flex flex-wrap justify-end gap-2">

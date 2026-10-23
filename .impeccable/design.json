@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-23T18:00:00+08:00",
+  "title": "Design System: EcoTrack — Township Signage",
+  "extensions": {
+    "colorMeta": {
+      "sign-green": { "role": "primary", "displayName": "Sign Green", "canonical": "oklch(45% 0.1 158)", "tonalRamp": ["oklch(15% 0.06 158)", "oklch(25% 0.08 158)", "oklch(35% 0.09 158)", "oklch(45% 0.1 158)", "oklch(58% 0.1 158)", "oklch(70% 0.08 158)", "oklch(82% 0.05 158)", "oklch(95% 0.03 155)"] },
+      "sime-darby-red": { "role": "primary", "displayName": "Sime Darby Red", "canonical": "oklch(49% 0.18 25)", "tonalRamp": ["oklch(15% 0.06 25)", "oklch(25% 0.1 25)", "oklch(37% 0.15 25)", "oklch(49% 0.18 25)", "oklch(60% 0.16 25)", "oklch(72% 0.11 25)", "oklch(84% 0.06 25)", "oklch(95% 0.025 25)"] },
+      "info-blue": { "role": "secondary", "displayName": "Info Blue", "canonical": "oklch(48% 0.13 250)", "tonalRamp": ["oklch(15% 0.05 250)", "oklch(26% 0.09 250)", "oklch(37% 0.12 250)", "oklch(48% 0.13 250)", "oklch(60% 0.11 250)", "oklch(72% 0.08 250)", "oklch(84% 0.05 248)", "oklch(95% 0.025 245)"] },
+      "sign-yellow": { "role": "secondary", "displayName": "Sign Yellow", "canonical": "oklch(84% 0.15 92)", "tonalRamp": ["oklch(25% 0.05 92)", "oklch(40% 0.08 90)", "oklch(55% 0.11 90)", "oklch(68% 0.13 91)", "oklch(78% 0.15 92)", "oklch(84% 0.15 92)", "oklch(91% 0.09 94)", "oklch(96% 0.04 95)"] },
+      "warning-amber": { "role": "tertiary", "displayName": "Warning Amber", "canonical": "oklch(80% 0.16 75)", "tonalRamp": ["oklch(25% 0.05 70)", "oklch(38% 0.08 70)", "oklch(50% 0.12 62)", "oklch(64% 0.15 70)", "oklch(74% 0.16 74)", "oklch(80% 0.16 75)", "oklch(89% 0.09 78)", "oklch(95.5% 0.045 80)"] },
+      "ground": { "role": "neutral", "displayName": "Roadside Ground", "canonical": "oklch(96.4% 0.008 140)", "tonalRamp": ["oklch(17% 0.014 165)", "oklch(26% 0.018 165)", "oklch(34% 0.025 165)", "oklch(46% 0.02 160)", "oklch(70% 0.015 150)", "oklch(86.5% 0.014 150)", "oklch(92.6% 0.011 145)", "oklch(96.4% 0.008 140)"] },
+      "legend-ink": { "role": "neutral", "displayName": "Legend Ink", "canonical": "oklch(22% 0.025 165)" },
+      "road": { "role": "neutral", "displayName": "Road", "canonical": "oklch(28% 0.018 165)" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Sign Legend Display", "purpose": "Development name on the Home sign; point totals on the plate." },
+      "headline": { "displayName": "Page Title", "purpose": "Page titles." },
+      "title": { "displayName": "Sign Legend", "purpose": "Legends on sign panels, card and section titles." },
+      "body": { "displayName": "Body", "purpose": "Reading text and coach answers." },
+      "label": { "displayName": "Label", "purpose": "Badges, tabs, axis labels; tabular numerals." }
+    },
+    "shadows": [
+      { "name": "card", "value": "0 1px 2px oklch(22% 0.025 165 / 0.06)", "purpose": "Separates cards from the ground; nothing floats." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Arrivals and value count-ups." },
+      { "name": "dur-micro", "value": "120ms", "purpose": "Feedback and the YOU tag sliding along the road." },
+      { "name": "dur-long", "value": "420ms", "purpose": "One-shot entrances and bar growth; reduced motion falls back to a 150ms fade." }
+    ],
+    "breakpoints": [
+      { "name": "narrow", "value": "360px" },
+      { "name": "sm", "value": "640px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one red action on a screen: Log a deposit, New request, confirm Redeem.",
+      "html": "<button class=\"ds-btn-primary\">Log a deposit</button>",
+      "css": ".ds-btn-primary { background: var(--color-brand); color: var(--color-on-brand); min-height: 44px; padding: 0 20px; border: 0; border-radius: 8px; font-weight: 700; font-size: 0.95rem; transition: background-color 120ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-primary:hover { background: var(--color-brand-strong); } .ds-btn-primary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; } .ds-btn-primary:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "List actions such as Redeem in the catalogue.",
+      "html": "<button class=\"ds-btn-secondary\">Redeem</button>",
+      "css": ".ds-btn-secondary { background: var(--color-paper-2); color: var(--color-ink); min-height: 36px; padding: 0 14px; border: 1px solid var(--color-rule); border-radius: 8px; font-weight: 700; font-size: 0.875rem; } .ds-btn-secondary:hover { border-color: var(--color-ink-2); background: var(--color-paper-3); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }"
+    },
+    {
+      "name": "Direction Sign",
+      "kind": "custom",
+      "refersTo": "sign-panel",
+      "description": "A destination as a sign panel with the inset white rule and the distance to target.",
+      "html": "<a class=\"ds-sign\" href=\"#\"><span class=\"ds-sign__label\">Recycling<small>13.0 / 15.0 kg</small></span><span class=\"ds-sign__dist\">2.0 kg to go</span></a>",
+      "css": ".ds-sign { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 20px; border-radius: 12px; background: var(--color-sign); color: var(--color-on-sign); outline: 2px solid color-mix(in oklch, var(--color-on-sign) 88%, transparent); outline-offset: -6px; text-decoration: none; } .ds-sign:hover { filter: brightness(0.95); } .ds-sign:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; } .ds-sign__label { font-weight: 800; font-size: 1.125rem; } .ds-sign__label small { display: block; font-weight: 400; font-size: 0.875rem; opacity: 0.9; } .ds-sign__dist { font-weight: 800; font-size: 1.125rem; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Warning Row",
+      "kind": "custom",
+      "refersTo": "warning-row",
+      "description": "Amber row with the diamond for unusual usage.",
+      "html": "<a class=\"ds-warn\" href=\"#\"><span class=\"ds-warn__dia\"></span>Unusual water use on 20 Oct. Possibly a leak.</a>",
+      "css": ".ds-warn { display: flex; align-items: center; gap: 16px; padding: 16px 20px; border-radius: 12px; border: 2px solid var(--color-alert-fill); background: var(--color-alert-soft); color: var(--color-ink); font-weight: 800; text-decoration: none; } .ds-warn:hover { text-decoration: underline; } .ds-warn__dia { width: 20px; height: 20px; flex: none; margin: 4px; transform: rotate(45deg); border: 2px solid var(--color-ink); border-radius: 3px; background: var(--color-alert-fill); }"
+    },
+    {
+      "name": "Segmented Tabs",
+      "kind": "nav",
+      "refersTo": "tab-active",
+      "description": "Standard tabs; the active tab is a small green sign.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button role=\"tab\" aria-selected=\"true\" class=\"ds-tab is-active\">Recycling</button><button role=\"tab\" aria-selected=\"false\" class=\"ds-tab\">Electricity</button><button role=\"tab\" aria-selected=\"false\" class=\"ds-tab\">Water</button></div>",
+      "css": ".ds-tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 8px; background: var(--color-paper-3); } .ds-tab { min-height: 40px; padding: 0 16px; border: 0; border-radius: 6px; background: transparent; color: var(--color-ink-2); font-weight: 700; font-size: 0.875rem; } .ds-tab:hover { background: var(--color-paper-2); } .ds-tab.is-active { background: var(--color-sign); color: var(--color-on-sign); } .ds-tab:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Filter chips for rewards, history and topics.",
+      "html": "<button class=\"ds-chip is-on\" aria-pressed=\"true\">Can redeem</button>",
+      "css": ".ds-chip { min-height: 36px; padding: 0 16px; border: 1px solid var(--color-rule); border-radius: 8px; background: var(--color-paper-2); color: var(--color-ink); font-weight: 600; font-size: 0.875rem; } .ds-chip:hover { background: var(--color-paper-3); } .ds-chip.is-on { border-color: var(--color-sign); background: var(--color-leaf-soft); color: var(--color-sign-strong); } .ds-chip:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Near-white reading panel.",
+      "html": "<section class=\"ds-card\"><h3>Your target</h3><p>363 kWh · 3-month average 382 kWh</p></section>",
+      "css": ".ds-card { padding: 24px; border-radius: 12px; border: 1px solid var(--color-rule-2); background: var(--color-paper-2); color: var(--color-ink); box-shadow: 0 1px 2px oklch(22% 0.025 165 / 0.06); } .ds-card h3 { margin: 0 0 8px; font-weight: 800; font-size: 1.125rem; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Township Signage",
+    "overview": "Every monthly target is a destination, and the app is the township's own signage telling each household how far it has to go. The world comes from the direction and expressway signs Malaysian residents read every day: sign-green panels with an inset white border rule, white highway lettering, an info-blue panel, a yellow panel, and an amber diamond for warnings. Sime Darby red stays the developer's own mark: the brand plate, the primary button, and \"you\".",
+    "keyCharacteristics": [
+      "A sign-green shell (desktop side rail, page sign headers, active tabs) on a pale roadside grey-green ground.",
+      "Direction-sign panels with an inset white border rule for every place you can go: trackers, challenges.",
+      "Overpass (highway-sign lettering) for everything, heavy for legends, regular for reading.",
+      "Sime Darby red only for the brand plate, the primary action and \"you\".",
+      "The month drawn as a road (Month strip) with day posts, event markers, a YOU tag and a TARGET exit.",
+      "Night mode is a night road: dark ground, sign panels keep their colours like retroreflective sheeting."
+    ],
+    "rules": [
+      { "name": "The Three Reds Rule", "body": "Red appears only as the brand plate, the primary action, and \"you\". History, data, status and selection are never red.", "section": "colors" },
+      { "name": "The One Plate Rule", "body": "Each screen has at most one reversed plate. In light mode it is ink on a pale ground; in dark mode it inverts to a near-white plate on the night ground.", "section": "colors" },
+      { "name": "The Meaning-Per-Hue Rule", "body": "Green = recycling, the shell and good; blue = water; yellow = electricity; amber + diamond = warning. A hue never takes a second job.", "section": "colors" },
+      { "name": "The Weight-Not-Size Rule", "body": "Rank comes from weight and reversal first; sizes stay on the short scale.", "section": "typography" },
+      { "name": "The Upright Rule", "body": "No italics in headings or legends.", "section": "typography" },
+      { "name": "The Flat Sign Rule", "body": "No emboss, gloss, gradients or glass. A sign is a flat painted plate with an inset rule.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do put anything a resident can go to on a sign panel with the inset white rule.",
+      "Do keep red to the brand plate, the primary action and \"you\" (The Three Reds Rule).",
+      "Do keep one reversed plate per screen (The One Plate Rule).",
+      "Do set every figure in tabular numerals and give each a unit.",
+      "Do pair every warning with the amber diamond, never with red.",
+      "Do check new screens in en / ms / zh, light and dark, at 320px and 1440px."
+    ],
+    "donts": [
+      "Don't use pills, gradients, glass or drop-shadow stacks.",
+      "Don't put a small label or kicker above a heading; the heading or sign legend speaks for itself.",
+      "Don't reuse a tracker hue for another meaning (The Meaning-Per-Hue Rule).",
+      "Don't copy the look of a road sign into controls: tabs, buttons and inputs stay standard web controls."
+    ]
+  }
+}

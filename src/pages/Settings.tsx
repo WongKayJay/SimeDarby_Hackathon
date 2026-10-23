@@ -16,8 +16,8 @@ function Choice<T extends string>({ value, options, onChange, label }: { value: 
           aria-checked={o.value === value}
           onClick={() => onChange(o.value)}
           className={cx(
-            'flex min-h-12 items-center gap-2.5 rounded-md border px-4 text-left font-medium no-wrap transition-colors duration-(--dur-micro) ease-out',
-            o.value === value ? 'border-brand bg-brand-soft text-brand' : 'border-rule hover:bg-paper-3',
+            'flex min-h-12 items-center gap-2.5 rounded-md border px-4 text-left font-semibold no-wrap transition-colors duration-(--dur-micro) ease-out',
+            o.value === value ? 'border-sign bg-leaf-soft text-sign-strong' : 'border-rule hover:bg-paper-3',
           )}
         >
           {o.icon}
@@ -65,7 +65,7 @@ export default function Settings() {
       <Card>
         <SectionTitle>{t('settings.household')}</SectionTitle>
         <div className="flex items-center gap-4">
-          <span className="grid size-14 shrink-0 place-items-center rounded-full bg-brand-soft font-display text-xl font-semibold text-brand">
+          <span className="grid size-14 shrink-0 place-items-center rounded-md bg-sign font-display text-xl font-extrabold text-on-sign">
             {p.name.charAt(0)}
           </span>
           <div className="min-w-0">

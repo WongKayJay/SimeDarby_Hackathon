@@ -239,7 +239,7 @@ export const en = {
 
   'home.welcomeHome': 'Welcome back to {area}',
   'home.month': 'Your month, day by day',
-  'home.scrub': 'Drag across the bars, or use the arrow keys, to see any day.',
+  'home.scrub': 'Drag along the road, or use the arrow keys, to see any day.',
   'home.noReading': 'No reading yet',
   'home.today': 'Today',
   'home.unusual': 'Unusual day',
@@ -272,6 +272,12 @@ export const en = {
   'challenge.inFront': 'In the lead',
   'challenge.rank': '#{n} of {total}',
   'challenge.showAll': 'Show all {n}',
+  'home.left': '{v} left',
+  'home.toGo': '{v} to go',
+  'home.overPace': 'On pace to go over',
+  'home.goalMet': 'Goal reached',
+  'home.target': 'Target',
+  'home.you': 'You',
   'home.readyCount': '{n} rewards ready to redeem',
   'challenge.showTop': 'Show top 3',
 }

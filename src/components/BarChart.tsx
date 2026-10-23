@@ -77,10 +77,10 @@ export function BarChart({
     <figure className="m-0">
       {a && (
         <div className="mb-6 flex min-h-12 flex-wrap items-baseline gap-x-4 gap-y-1">
-          <p className="font-medium">{a.title ?? a.label}</p>
+          <p className="font-semibold">{a.title ?? a.label}</p>
           <p className="font-display text-2xl font-semibold leading-none num">{format(a.value)}</p>
           {diff !== undefined && (
-            <p className={cx('text-sm font-medium num', a.alert || level === 'over' ? 'text-alert' : 'text-leaf')}>
+            <p className={cx('text-sm font-semibold num', a.alert || level === 'over' ? 'text-alert' : 'text-leaf')}>
               {level === 'on' ? t('common.onTrack') : level === 'under' ? t('chart.under', { v: format(-diff) }) : t('chart.over', { v: format(diff) })}
             </p>
           )}
@@ -90,11 +90,7 @@ export function BarChart({
 
       <div className="relative h-44">
         {targetPct !== undefined && (
-          <div className="pointer-events-none absolute inset-x-0 z-10 border-t-2 border-dashed border-leaf" style={{ bottom: `${targetPct}%` }}>
-            <span className="absolute -top-6 right-0 rounded-full bg-paper-2 px-2 text-xs font-medium text-leaf num">
-              {targetLabel} {format(target!)}
-            </span>
-          </div>
+          <div className="pointer-events-none absolute inset-x-0 z-10 border-t-2 border-dashed border-leaf" style={{ bottom: `${targetPct}%` }} />
         )}
         <div role="radiogroup" aria-label={caption} className="flex h-full items-end" style={{ gap }} onPointerLeave={() => setHover(undefined)}>
           {bars.map((b, i) => (
@@ -152,6 +148,12 @@ export function BarChart({
           </span>
         ))}
       </div>
+      {target !== undefined && (
+        <p className="mt-4 flex items-center gap-2 text-sm font-semibold text-leaf num">
+          <span aria-hidden className="w-6 border-t-2 border-dashed border-leaf" />
+          {targetLabel} {format(target)}
+        </p>
+      )}
       <figcaption className="sr-only">{caption}</figcaption>
     </figure>
   )

@@ -26,7 +26,7 @@ export default function Electricity() {
             <p className="mt-3 font-display text-[2.75rem] font-semibold leading-none">—</p>
           )}
           {saving !== undefined && (
-            <p className={cx('mt-3 text-sm font-medium num', saving >= 0 ? 'text-leaf' : 'text-alert')}>
+            <p className={cx('mt-3 text-sm font-semibold num', saving >= 0 ? 'text-leaf' : 'text-alert')}>
               {saving >= 0 ? t('util.saving', { rm: formatRM(saving, lang) }) : t('util.extra', { rm: formatRM(-saving, lang) })}
             </p>
           )}

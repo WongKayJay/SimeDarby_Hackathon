@@ -241,7 +241,7 @@ export const zh: Dict = {
 
   'home.welcomeHome': '欢迎回到 {area}',
   'home.month': '本月每日概况',
-  'home.scrub': '在柱状图上拖动，或用方向键，查看任意一天。',
+  'home.scrub': '沿着道路拖动，或用方向键，查看任意一天。',
   'home.noReading': '暂无读数',
   'home.today': '今天',
   'home.unusual': '异常用水',
@@ -274,6 +274,12 @@ export const zh: Dict = {
   'challenge.inFront': '暂时领先',
   'challenge.rank': '第 {n} / {total}',
   'challenge.showAll': '显示全部 {n} 个',
+  'home.left': '剩余 {v}',
+  'home.toGo': '还差 {v}',
+  'home.overPace': '照此速度会超标',
+  'home.goalMet': '已达成目标',
+  'home.target': '目标',
+  'home.you': '你',
   'home.readyCount': '{n} 项奖励可立即兑换',
   'challenge.showTop': '只看前 3 名',
 }

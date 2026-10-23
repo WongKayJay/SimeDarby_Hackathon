@@ -241,7 +241,7 @@ export const ms: Dict = {
 
   'home.welcomeHome': 'Selamat pulang ke {area}',
   'home.month': 'Bulan anda, hari demi hari',
-  'home.scrub': 'Seret merentasi bar, atau guna kekunci anak panah, untuk lihat mana-mana hari.',
+  'home.scrub': 'Seret di sepanjang jalan, atau guna kekunci anak panah, untuk lihat mana-mana hari.',
   'home.noReading': 'Belum ada bacaan',
   'home.today': 'Hari ini',
   'home.unusual': 'Hari luar biasa',
@@ -274,6 +274,12 @@ export const ms: Dict = {
   'challenge.inFront': 'Mendahului',
   'challenge.rank': 'Ke-{n} daripada {total}',
   'challenge.showAll': 'Tunjuk semua {n}',
+  'home.left': 'Baki {v}',
+  'home.toGo': 'Lagi {v}',
+  'home.overPace': 'Dijangka melebihi',
+  'home.goalMet': 'Matlamat dicapai',
+  'home.target': 'Sasaran',
+  'home.you': 'Anda',
   'home.readyCount': '{n} ganjaran sedia ditebus',
   'challenge.showTop': 'Tunjuk 3 teratas',
 }

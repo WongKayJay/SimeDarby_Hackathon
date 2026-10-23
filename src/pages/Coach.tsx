@@ -27,7 +27,7 @@ const TOPIC: Record<ArticleTopic, { tone: Tone; icon: React.ReactNode }> = {
 }
 
 const chip =
-  'min-h-10 rounded-full border border-rule bg-paper-2 px-4 text-left text-sm font-medium hover:border-brand hover:bg-brand-soft ' +
+  'min-h-10 rounded-md border border-rule bg-paper-2 px-4 text-left text-sm font-semibold hover:border-sign hover:bg-leaf-soft ' +
   'transition-colors duration-(--dur-micro) ease-out'
 
 export default function Coach() {
@@ -155,7 +155,7 @@ export default function Coach() {
                 onChange={(e) => setInput(e.target.value)}
                 placeholder={t('coach.placeholder')}
                 autoComplete="off"
-                className="min-h-12 min-w-0 flex-1 rounded-full border border-rule bg-paper-2 px-5 text-base placeholder:text-muted focus-visible:border-focus"
+                className="min-h-12 min-w-0 flex-1 rounded-md border border-rule bg-paper-2 px-5 text-base placeholder:text-muted focus-visible:border-focus"
               />
               <IconButton
                 type="submit"
@@ -210,11 +210,11 @@ function RichText({ text }: { text: string }) {
             {lines.map((line, j) =>
               line.startsWith('• ') ? (
                 <p key={j} className="flex gap-2.5">
-                  <span aria-hidden className="mt-[0.7em] size-1.5 shrink-0 rounded-full bg-brand" />
+                  <span aria-hidden className="mt-[0.7em] size-1.5 shrink-0 rounded-full bg-sign" />
                   <span>{line.slice(2)}</span>
                 </p>
               ) : (
-                <p key={j} className={cx(lines.length > 1 && j === 0 && lines[1]?.startsWith('• ') && 'font-medium')}>
+                <p key={j} className={cx(lines.length > 1 && j === 0 && lines[1]?.startsWith('• ') && 'font-semibold')}>
                   {line}
                 </p>
               ),
@@ -289,7 +289,7 @@ function Sources({ ids, onOpen }: { ids: string[]; onOpen: (a: Article) => void 
         <button
           key={a.id}
           onClick={() => onOpen(a)}
-          className="inline-flex min-h-9 items-center gap-1.5 font-medium text-brand hover:underline"
+          className="inline-flex min-h-9 items-center gap-1.5 font-semibold text-sign-strong hover:underline"
         >
           <BookOpen size={15} aria-hidden />
           {L(a.title)}
@@ -315,8 +315,8 @@ function Guides({ onOpen }: { onOpen: (a: Article) => void }) {
             aria-pressed={topic === k}
             onClick={() => setTopic(k)}
             className={cx(
-              'min-h-10 rounded-full border px-4 text-sm font-medium no-wrap transition-colors duration-(--dur-micro) ease-out',
-              topic === k ? 'border-brand bg-brand-soft text-brand' : 'border-rule hover:bg-paper-3',
+              'min-h-10 rounded-md border px-4 text-sm font-semibold no-wrap transition-colors duration-(--dur-micro) ease-out',
+              topic === k ? 'border-sign bg-leaf-soft text-sign-strong' : 'border-rule hover:bg-paper-3',
             )}
           >
             {t(`topic.${k}`)}
@@ -332,7 +332,7 @@ function Guides({ onOpen }: { onOpen: (a: Article) => void }) {
                   <IconChip tone={TOPIC[a.topic].tone}>{TOPIC[a.topic].icon}</IconChip>
                   <span className="text-sm text-muted">{t('coach.minRead', { n: a.minutes })}</span>
                 </div>
-                <h3 className="mt-4 text-lg font-semibold group-hover:text-brand">{L(a.title)}</h3>
+                <h3 className="mt-4 text-lg font-semibold group-hover:text-sign-strong">{L(a.title)}</h3>
                 <p className="mt-2 text-sm text-ink-2">{L(a.summary)}</p>
               </Card>
             </button>
@@ -357,7 +357,7 @@ function GuideSheet({ article: a, onClose, onAsk }: { article: Article | null; o
           <ol className="mt-6 space-y-4">
             {a.points.map((p, i) => (
               <li key={i} className="flex gap-3">
-                <span className="grid size-7 shrink-0 place-items-center rounded-full bg-brand-soft text-sm font-semibold text-brand num">{i + 1}</span>
+                <span className="grid size-7 shrink-0 place-items-center rounded-md bg-sign text-on-sign text-sm font-semibold text-brand num">{i + 1}</span>
                 <span className="pt-0.5">{L(p)}</span>
               </li>
             ))}

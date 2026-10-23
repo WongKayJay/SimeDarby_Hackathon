@@ -3,6 +3,16 @@
     "date": "2026-10-23",
     "macrostructure": "App shell (bottom tabs + N3 side rail) · Workbench dashboards",
     "theme": "custom",
+    "theme_axes": "light / grotesk-sans / chromatic-green",
+    "vibe": "township signage: sign green, highway lettering, Sime Darby red",
+    "enrichment": "none (data is the content)",
+    "brief": "EcoTrack full redesign · Township Signage (impeccable seed:0b14508697e1abc5)",
+    "design_md": "DESIGN.md"
+  },
+  {
+    "date": "2026-10-23",
+    "macrostructure": "App shell (bottom tabs + N3 side rail) · Workbench dashboards",
+    "theme": "custom",
     "theme_axes": "light / geometric-sans / warm",
     "vibe": "soft heritage: cream, sand, red as accent",
     "enrichment": "none (data is the content)",

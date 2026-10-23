@@ -1,6 +1,13 @@
 @import "tailwindcss";
 @import "./tokens.css";
 
+/* One glyph only: a balanced middle dot for "a · b" separators (Overpass's sits off-centre). */
+@font-face {
+  font-family: "Sign Dot";
+  src: local("Segoe UI"), local("Helvetica Neue"), local("Arial"), local("Roboto");
+  unicode-range: U+00B7;
+}
+
 @layer base {
   html,
   body {
@@ -36,7 +43,8 @@
   h3 {
     font-family: var(--font-display);
     font-style: normal;
-    letter-spacing: -0.02em;
+    font-weight: 800;
+    letter-spacing: -0.01em;
     line-height: 1.15;
     overflow-wrap: anywhere;
     min-width: 0;
@@ -66,7 +74,7 @@
 
   /* Browser-drawn surfaces take the palette too: caret, native controls, scrollbars. */
   :root {
-    accent-color: var(--color-brand);
+    accent-color: var(--color-sign);
     caret-color: var(--color-brand);
     scrollbar-color: var(--color-rule) transparent;
   }
@@ -75,6 +83,29 @@
 @layer utilities {
   .num {
     font-variant-numeric: tabular-nums;
+  }
+
+  /* Sign panel: the inset white border rule that every road sign carries. */
+  .sign-rule {
+    outline: 2px solid color-mix(in oklch, var(--color-on-sign) 88%, transparent);
+    outline-offset: -6px;
+  }
+
+  .sign-rule:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  /* Highway legend: heavy, slightly open tracking, the way sign lettering is set. */
+  .legend {
+    font-weight: 800;
+    letter-spacing: 0.01em;
+  }
+
+  .caps {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 800;
   }
 
   .no-wrap {

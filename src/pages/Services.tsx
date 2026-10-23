@@ -36,9 +36,9 @@ function RequestCard({ r }: { r: ServiceRequest }) {
           const at = when(s)
           return (
             <li key={s} className="min-w-0">
-              <div className={cx('h-1.5 rounded-full', done ? 'bg-leaf-fill' : 'bg-paper-3')} />
-              <p className={cx('mt-1.5 flex items-start gap-1 text-xs leading-tight', done ? 'font-medium text-ink' : 'text-muted')}>
-                {done && <Check size={12} className="mt-px shrink-0 text-leaf" aria-hidden />}
+              <div className={cx('h-1.5 rounded-[2px]', done ? 'bg-leaf-fill' : 'bg-paper-3')} />
+              <p className={cx('mt-1.5 flex items-start gap-1 text-xs leading-tight', done ? 'font-semibold text-ink' : 'text-muted')}>
+                {done && <Check size={12} className="mt-px shrink-0 text-leaf max-sm:hidden" aria-hidden />}
                 <span className="min-w-0 break-words">{t(`req.status.${s}`)}</span>
               </p>
               {at && <p className="truncate text-xs text-muted">{formatDate(at, lang)}</p>}
@@ -61,7 +61,7 @@ export default function Services() {
         action={
           <Link
             to="/services/new"
-            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand px-5 font-medium text-on-brand no-wrap hover:bg-brand-strong"
+            className="inline-flex min-h-11 items-center gap-2 rounded-md bg-brand px-5 font-semibold text-on-brand no-wrap hover:bg-brand-strong"
           >
             <Plus size={18} /> {t('services.new')}
           </Link>
