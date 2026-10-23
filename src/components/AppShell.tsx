@@ -1,5 +1,5 @@
 import { ChartColumn, Gift, House, MessagesSquare, Settings, Users, Wrench } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import type { DictKey } from '../i18n'
 import { formatNumber } from '../lib/dates'
@@ -41,6 +41,12 @@ function Wordmark({ onSign = false }: { onSign?: boolean }) {
 export function AppShell() {
   const { t, summaries, lang, state } = useApp()
   const { pathname } = useLocation()
+
+  // Every page opens at the top, and tapping the tab you're already on scrolls back up too.
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0 })
+  }, [pathname])
+  const toTop = () => window.scrollTo({ top: 0, left: 0 })
   const isActive = (to: string) => (to === '/' ? pathname === '/' : pathname.startsWith(to))
 
   return (
@@ -52,7 +58,7 @@ export function AppShell() {
         </div>
         <nav aria-label="Main" className="mt-8 flex flex-col gap-1">
           {[...MAIN, ...EXTRA].map((item) => (
-            <NavLink
+            <NavLink onClick={toTop}
               key={item.to}
               to={item.to}
               className={cx(
@@ -66,7 +72,7 @@ export function AppShell() {
             </NavLink>
           ))}
         </nav>
-        <NavLink to="/rewards" className="sign-rule mt-auto rounded-md bg-road/35 p-5 transition-colors duration-(--dur-micro) ease-out hover:bg-road/55">
+        <NavLink onClick={toTop} to="/rewards" className="sign-rule mt-auto rounded-md bg-road/35 p-5 transition-colors duration-(--dur-micro) ease-out hover:bg-road/55">
           <span className="block text-sm text-on-sign/80">{t('home.points')}</span>
           <span className="legend font-display text-2xl num">{formatNumber(summaries.balance, lang)}</span>
           <span className="ml-1 text-sm text-on-sign/80">{t('common.pts')}</span>
@@ -77,7 +83,7 @@ export function AppShell() {
       <header className="sticky top-0 z-20 flex items-center justify-between border-b border-rule bg-paper-2 px-4 py-2 lg:hidden">
         <Wordmark />
         <div className="flex items-center">
-          <NavLink
+          <NavLink onClick={toTop}
             to="/coach"
             aria-label={t('nav.coach')}
             title={t('nav.coach')}
@@ -85,7 +91,7 @@ export function AppShell() {
           >
             <MessagesSquare size={22} />
           </NavLink>
-          <NavLink
+          <NavLink onClick={toTop}
             to="/settings"
             aria-label={t('nav.settings')}
             className="ml-1 grid size-10 place-items-center rounded-md bg-sign font-display font-extrabold text-on-sign"
@@ -107,7 +113,7 @@ export function AppShell() {
         {MAIN.map((item) => {
           const active = isActive(item.to)
           return (
-            <NavLink
+            <NavLink onClick={toTop}
               key={item.to}
               to={item.to}
               aria-current={active ? 'page' : undefined}

@@ -46,7 +46,7 @@ export default function Coach() {
   const scrollToEnd = (smooth = true) => endRef.current?.scrollIntoView({ block: 'end', behavior: smooth ? 'smooth' : 'auto' })
 
   useEffect(() => {
-    if (tab === 'chat') scrollToEnd()
+    if (tab === 'chat' && (messages.length > 0 || thinking)) scrollToEnd()
   }, [messages.length, thinking, tab])
 
   const send = async (text: string, opts: AskOptions = {}) => {

@@ -279,7 +279,10 @@ export function Segmented<T extends string>({
               key={o.value}
               role="tab"
               aria-selected={active}
-              onClick={() => onChange(o.value)}
+              onClick={() => {
+                onChange(o.value)
+                window.scrollTo({ top: 0, left: 0 })
+              }}
               className={cx(
                 'inline-flex min-h-10 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-sm px-3 text-sm font-bold no-wrap sm:flex-none sm:px-4',
                 'transition-colors duration-(--dur-micro) ease-out',
