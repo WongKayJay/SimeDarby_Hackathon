@@ -1,7 +1,7 @@
-import { CalendarDays, Droplet, Plus, Recycle, ShieldCheck, Trophy, Zap } from 'lucide-react'
+import { Building2, CalendarDays, Droplet, House, Plus, Recycle, ShieldCheck, Trophy, Zap } from 'lucide-react'
 import { useState } from 'react'
 import { Badge, Button, Card, cx, Field, IconChip, inputClass, PageHeader, Progress, Segmented, Sheet, type Tone } from '../components/ui'
-import { AREAS } from '../data/seed'
+import { areaInfo, AREAS } from '../data/seed'
 import { formatDate, monthKey, uid } from '../lib/dates'
 import { useApp } from '../store'
 import type { Challenge, ChallengeMetric } from '../types'
@@ -12,6 +12,16 @@ const METRIC: Record<ChallengeMetric, { tone: Tone; icon: React.ReactNode }> = {
   recycling: { tone: 'leaf', icon: <Recycle size={20} /> },
   electricity: { tone: 'power', icon: <Zap size={20} /> },
   water: { tone: 'water', icon: <Droplet size={20} /> },
+}
+
+/** Small landed / high-rise marker so residents can see which kind of community each area is. */
+function KindIcon({ area }: { area: string }) {
+  const { t } = useApp()
+  const kind = areaInfo(area)?.kind
+  if (!kind) return null
+  const label = t(`area.${kind}`)
+  const Icon = kind === 'landed' ? House : Building2
+  return <Icon size={14} className="shrink-0 text-muted" aria-label={label} role="img" />
 }
 
 function ChallengeCard({ c }: { c: Challenge }) {
@@ -42,6 +52,7 @@ function ChallengeCard({ c }: { c: Challenge }) {
               <div className="mb-2 flex items-baseline justify-between gap-2 text-sm">
                 <span className={cx('flex min-w-0 items-center gap-1.5', mine && 'font-semibold')}>
                   <span className="w-4 shrink-0 text-muted num">{i + 1}</span>
+                  <KindIcon area={a.area} />
                   <span className="truncate">{a.area}</span>
                   {mine && <Badge>{t('challenge.yourArea')}</Badge>}
                 </span>
@@ -136,17 +147,26 @@ function CreateChallenge({ open, onClose }: { open: boolean; onClose: () => void
         </Field>
         <fieldset>
           <legend className="mb-1.5 text-sm font-medium">{t('challenge.areas')}</legend>
-          <div className="space-y-1">
-            {AREAS.map((a) => (
-              <label key={a} className="flex min-h-11 cursor-pointer items-center gap-3 rounded-sm px-2 hover:bg-paper-3">
-                <input
-                  type="checkbox"
-                  className="size-5 accent-(--color-brand)"
-                  checked={areas.includes(a)}
-                  onChange={(e) => setAreas((prev) => (e.target.checked ? [...prev, a] : prev.filter((x) => x !== a)))}
-                />
-                {a}
-              </label>
+          <div className="space-y-4">
+            {[...new Set(AREAS.map((a) => a.township))].map((township) => (
+              <div key={township}>
+                <p className="px-2 pb-1 text-xs font-medium uppercase tracking-wide text-muted">{township}</p>
+                {AREAS.filter((a) => a.township === township).map((a) => (
+                  <label key={a.name} className="flex min-h-11 cursor-pointer items-center gap-3 rounded-sm px-2 hover:bg-paper-3">
+                    <input
+                      type="checkbox"
+                      className="size-5 accent-(--color-brand)"
+                      checked={areas.includes(a.name)}
+                      onChange={(e) => setAreas((prev) => (e.target.checked ? [...prev, a.name] : prev.filter((x) => x !== a.name)))}
+                    />
+                    <span className="min-w-0 flex-1">{a.name}</span>
+                    <span className="flex items-center gap-1.5 text-sm text-muted">
+                      <KindIcon area={a.name} />
+                      {t(`area.${a.kind}`)}
+                    </span>
+                  </label>
+                ))}
+              </div>
             ))}
           </div>
         </fieldset>

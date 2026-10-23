@@ -12,9 +12,9 @@ A mobile-first sustainability app for township residents. It runs in any browser
 **Everything else**
 - **Dashboard:** points balance, progress towards this month's targets, a coach insight, challenges and announcements in one place.
 - **Rewards:** points wallet, a catalogue (food, shop discounts, community activities, other benefits), redeemed vouchers with codes, and a points history.
-- **Community challenges:** monthly goals between blocks, streets and precincts. Only area totals are shown; no household's usage or bill is ever visible. Residents can create their own.
+- **Community challenges:** monthly goals between Sime Darby Property neighbourhoods, both landed (e.g. Elmina Green Seven, Serenia Anira) and high-rise (e.g. Kanopi Residences, Triara Residences). Only area totals are shown; no household's usage or bill is ever visible. Residents can create their own.
 - **Township services:** maintenance requests, leaking taps or overflowing bins with an optional photo, status tracking, and announcements.
-- **AI sustainability coach:** chat that answers from the resident's own data.
+- **AI sustainability coach:** chat that answers from the resident's own data and a library of 14 saving guides on electricity, water and waste. Each answer cites its guide, suggests follow-up questions, and can go deeper with "tell me more". A Guides tab lets residents read the library directly.
 - **Interest groups:** join or leave groups and see the next meet-up.
 - **Languages:** English, Bahasa Melayu and 中文 (Settings). Light, dark or match-device appearance.
 
@@ -48,6 +48,7 @@ All numbers are sample data, generated relative to today so the app always looks
 | `src/i18n/` | Translations: `en.ts` is the source of keys; `ms.ts` and `zh.ts` must match |
 | `src/lib/calc.ts` | Targets, projections, bill estimate, alerts, points |
 | `src/lib/coach.ts` | The coach: on-device answers plus the optional LLM hook |
+| `src/data/articles.ts` | The coach's saving guides (sources: TNB, SPAN/Air Selangor, Suruhanjaya Tenaga, SWCorp) |
 | `src/data/` | Demo data and saving tips |
 | `src/pages/` | One file per screen |
 
@@ -57,7 +58,7 @@ All numbers are sample data, generated relative to today so the app always looks
 
 ## Connecting a real AI model
 
-The coach works offline with no API key. To use an LLM, deploy a small backend route that accepts `POST { message, history, lang, context }` and returns `{ reply }`, then set:
+The coach works offline with no API key. To use an LLM, deploy a small backend route that accepts `POST { message, history, lang, context, knowledge }` and returns `{ reply }`. `knowledge` holds the guides retrieved for the question, so the model can ground its answer in them, then set:
 
 ```bash
 VITE_COACH_ENDPOINT=https://your-backend.example.com/api/coach

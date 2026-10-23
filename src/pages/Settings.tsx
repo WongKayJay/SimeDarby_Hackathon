@@ -1,6 +1,7 @@
 import { Monitor, Moon, RotateCcw, Sun } from 'lucide-react'
 import { useState } from 'react'
 import { Button, Card, cx, PageHeader, SectionTitle, Sheet } from '../components/ui'
+import { areaInfo } from '../data/seed'
 import { LANG_LABELS } from '../i18n'
 import { useApp } from '../store'
 import type { Lang, ThemePref } from '../types'
@@ -31,6 +32,7 @@ export default function Settings() {
   const { t, state, dispatch } = useApp()
   const [confirmReset, setConfirmReset] = useState(false)
   const p = state.profile
+  const home = areaInfo(p.area)
 
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-6">
@@ -70,7 +72,8 @@ export default function Settings() {
             <p className="font-semibold">{p.name}</p>
             <p className="text-sm text-muted">{p.address}</p>
             <p className="text-sm text-muted">
-              {p.area} · {t('settings.people', { n: p.householdSize })}
+              {home ? `${t(`area.${home.kind}`)} · ` : ''}
+              {t('settings.people', { n: p.householdSize })}
             </p>
           </div>
         </div>

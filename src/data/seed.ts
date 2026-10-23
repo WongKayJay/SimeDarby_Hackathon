@@ -13,12 +13,13 @@ import type {
   LedgerEntry,
   Material,
   MonthReading,
+  PropertyArea,
   Reward,
   ServiceRequest,
   Station,
 } from '../types'
 
-export const STATE_VERSION = 1
+export const STATE_VERSION = 2
 
 // Small deterministic PRNG so demo numbers are stable between reloads.
 function rng(seed: number) {
@@ -32,9 +33,9 @@ function rng(seed: number) {
 const round = (n: number, d = 1) => Math.round(n * 10 ** d) / 10 ** d
 
 const stations: Station[] = [
-  { id: 'st-a', name: 'Smart bin · Block A lobby', code: 'SB-A01' },
-  { id: 'st-hub', name: 'Recycling hub · Community centre', code: 'RH-001' },
-  { id: 'st-club', name: 'Drop-off point · Clubhouse', code: 'DP-CL2' },
+  { id: 'st-a', name: 'Smart bin · Elmina Green Seven guardhouse', code: 'SB-EG7' },
+  { id: 'st-hub', name: 'Recycling hub · City of Elmina community centre', code: 'RH-ELM' },
+  { id: 'st-club', name: 'Drop-off point · Kanopi Residences lobby', code: 'DP-KNP' },
 ]
 
 const rewards: Reward[] = [
@@ -54,7 +55,7 @@ const rewards: Reward[] = [
     id: 'rw-meal',
     category: 'food',
     cost: 500,
-    partner: 'Kedai Makan Seroja',
+    partner: 'Kedai Makan Elmina',
     title: { en: 'RM5 meal voucher', ms: 'Baucar makan RM5', zh: 'RM5 餐饮券' },
     description: {
       en: 'RM5 off any meal. Valid for 30 days.',
@@ -171,7 +172,7 @@ const groups: Group[] = [
     },
     members: 88,
     joined: false,
-    nextMeet: { date: '', place: 'Clubhouse terrace' },
+    nextMeet: { date: '', place: 'Elmina Central Park' },
   },
   {
     id: 'gr-repair',
@@ -195,7 +196,7 @@ const groups: Group[] = [
     },
     members: 24,
     joined: false,
-    nextMeet: { date: '', place: 'Main gate' },
+    nextMeet: { date: '', place: 'Elmina Green Seven guardhouse' },
   },
   {
     id: 'gr-kitchen',
@@ -211,35 +212,57 @@ const groups: Group[] = [
   },
 ]
 
-export const AREAS = [
-  'Residensi Seroja · Block A',
-  'Residensi Seroja · Block B',
-  'Jalan Hijau',
-  'Jalan Teratai',
-  'Precinct Melati',
+/** Sime Darby Property residential developments (landed and high-rise) taking part in the demo. */
+export const AREAS: PropertyArea[] = [
+  { name: 'Elmina Green Seven', township: 'City of Elmina', kind: 'landed' },
+  { name: 'Elmina Green Six', township: 'City of Elmina', kind: 'landed' },
+  { name: 'The Nine, Elmina Green', township: 'City of Elmina', kind: 'landed' },
+  { name: 'Elmina Ridge 2', township: 'City of Elmina', kind: 'landed' },
+  { name: 'Ilham Residence 3', township: 'City of Elmina', kind: 'landed' },
+  { name: 'Kanopi Residences', township: 'Elmina City Centre', kind: 'highrise' },
+  { name: 'Triara Residences', township: 'Ara Damansara', kind: 'highrise' },
+  { name: 'Serasi Residences', township: 'Putra Heights', kind: 'highrise' },
+  { name: 'Park One Melawati', township: 'Melawati', kind: 'highrise' },
+  { name: 'Serenia Anira', township: 'Serenia City', kind: 'landed' },
+  { name: 'Nadira 3', township: 'Bandar Bukit Raja', kind: 'landed' },
 ]
+
+export const areaInfo = (name: string) => AREAS.find((a) => a.name === name)
 
 function buildChallenges(today: Date): Challenge[] {
   const month = monthKey(today)
-  const progressSets = [
-    [0.82, 0.64, 0.71, 0.55, 0.9],
-    [0.58, 0.73, 0.49, 0.66, 0.61],
-    [0.69, 0.52, 0.77, 0.6, 0.44],
-  ]
-  const households = [120, 118, 64, 72, 96]
-  const areas = (i: number) => AREAS.map((area, j) => ({ area, progress: progressSets[i][j], households: households[j] }))
+  // Sample household counts per development. Only area totals are ever shown.
+  const households: Record<string, number> = {
+    'Elmina Green Seven': 312,
+    'Elmina Green Six': 286,
+    'The Nine, Elmina Green': 248,
+    'Elmina Ridge 2': 194,
+    'Ilham Residence 3': 226,
+    'Kanopi Residences': 540,
+    'Triara Residences': 410,
+    'Serasi Residences': 620,
+    'Park One Melawati': 380,
+    'Serenia Anira': 268,
+    'Nadira 3': 304,
+  }
+  const areas = (names: string[], progress: number[]) =>
+    names.map((area, j) => ({ area, progress: progress[j], households: households[area] }))
+  // City of Elmina neighbourhoods, landed and high-rise side by side.
+  const elmina = ['Elmina Green Seven', 'Elmina Green Six', 'The Nine, Elmina Green', 'Kanopi Residences', 'Elmina Ridge 2', 'Ilham Residence 3']
+  // A wider league between Sime Darby communities in different townships.
+  const league = ['Elmina Green Seven', 'Kanopi Residences', 'Triara Residences', 'Serasi Residences', 'Serenia Anira', 'Nadira 3', 'Park One Melawati']
   return [
     {
       id: 'ch-power',
       title: { en: 'Switch off 5%', ms: 'Jimat elektrik 5%', zh: '节电 5%' },
       metric: 'electricity',
       goalLabel: {
-        en: 'Each area uses 5% less electricity than its 3-month average',
-        ms: 'Setiap kawasan guna 5% kurang elektrik berbanding purata 3 bulan',
-        zh: '各区用电量比三个月平均值减少 5%',
+        en: 'Each City of Elmina neighbourhood uses 5% less electricity than its 3-month average',
+        ms: 'Setiap kejiranan City of Elmina guna 5% kurang elektrik berbanding purata 3 bulan',
+        zh: 'City of Elmina 各社区用电量比三个月平均值减少 5%',
       },
       month,
-      areas: areas(0),
+      areas: areas(elmina, [0.82, 0.64, 0.71, 0.9, 0.55, 0.6]),
       joined: true,
     },
     {
@@ -247,12 +270,12 @@ function buildChallenges(today: Date): Challenge[] {
       title: { en: '500 kg together', ms: '500 kg bersama', zh: '齐心回收 500 公斤' },
       metric: 'recycling',
       goalLabel: {
-        en: 'Each area recycles 500 kg of verified material this month',
-        ms: 'Setiap kawasan kitar semula 500 kg bahan disahkan bulan ini',
-        zh: '各区本月回收 500 公斤经核实的物料',
+        en: 'Sime Darby communities each recycle 500 kg of verified material this month',
+        ms: 'Setiap komuniti Sime Darby kitar semula 500 kg bahan disahkan bulan ini',
+        zh: '各 Sime Darby 社区本月回收 500 公斤经核实的物料',
       },
       month,
-      areas: areas(1),
+      areas: areas(league, [0.58, 0.73, 0.49, 0.66, 0.61, 0.52, 0.7]),
       joined: true,
     },
     {
@@ -260,12 +283,12 @@ function buildChallenges(today: Date): Challenge[] {
       title: { en: 'Every drop counts', ms: 'Setiap titis bermakna', zh: '滴水珍惜' },
       metric: 'water',
       goalLabel: {
-        en: 'Each area uses 8% less water than its 3-month average',
-        ms: 'Setiap kawasan guna 8% kurang air berbanding purata 3 bulan',
-        zh: '各区用水量比三个月平均值减少 8%',
+        en: 'Each City of Elmina neighbourhood uses 8% less water than its 3-month average',
+        ms: 'Setiap kejiranan City of Elmina guna 8% kurang air berbanding purata 3 bulan',
+        zh: 'City of Elmina 各社区用水量比三个月平均值减少 8%',
       },
       month,
-      areas: areas(2),
+      areas: areas(elmina, [0.69, 0.52, 0.77, 0.44, 0.6, 0.63]),
       joined: false,
     },
   ]
@@ -340,7 +363,7 @@ function buildRequests(today: Date): ServiceRequest[] {
       id: 'rq-1',
       ref: 'SR-24117',
       category: 'bin',
-      location: 'Block A lobby recycling corner',
+      location: 'Elmina Green Seven guardhouse recycling corner',
       description: 'Plastics bin has been full since the weekend and bags are piling up beside it.',
       createdAt: at(2, 9),
       status: 'in_progress',
@@ -354,7 +377,7 @@ function buildRequests(today: Date): ServiceRequest[] {
       id: 'rq-2',
       ref: 'SR-23980',
       category: 'leak',
-      location: 'Playground tap near Jalan Hijau 3',
+      location: 'Playground tap, Elmina Green Seven',
       description: 'Tap keeps dripping even when fully closed.',
       createdAt: at(16, 18),
       status: 'resolved',
@@ -395,9 +418,9 @@ export function createSeedState(today = new Date()): AppState {
   return {
     version: STATE_VERSION,
     profile: {
-      name: 'Aisyah',
-      address: 'A-12-3, Residensi Seroja',
-      area: AREAS[0],
+      name: 'Farhan',
+      address: 'No. 18, Elmina Green Seven, City of Elmina, Shah Alam',
+      area: AREAS[0].name,
       householdSize: 4,
     },
     settings: { lang: 'en', theme: 'system', electricityTargetPct: 5, waterTargetPct: 5 },
@@ -423,9 +446,9 @@ export function createSeedState(today = new Date()): AppState {
           zh: '周四计划停水通知',
         },
         body: {
-          en: 'Supply to Jalan Teratai and Precinct Melati will pause from 10am to 4pm for pipe works. Please store water the night before.',
-          ms: 'Bekalan ke Jalan Teratai dan Precinct Melati akan terhenti dari 10 pagi hingga 4 petang untuk kerja paip. Sila simpan air pada malam sebelumnya.',
-          zh: '因管道工程，Jalan Teratai 与 Precinct Melati 将于上午 10 点至下午 4 点停水，请提前一晚储水。',
+          en: 'Supply to Elmina Green Six and The Nine, Elmina Green will pause from 10am to 4pm for pipe works. Please store water the night before.',
+          ms: 'Bekalan ke Elmina Green Six dan The Nine, Elmina Green akan terhenti dari 10 pagi hingga 4 petang untuk kerja paip. Sila simpan air pada malam sebelumnya.',
+          zh: '因管道工程，Elmina Green Six 与 The Nine, Elmina Green 将于上午 10 点至下午 4 点停水，请提前一晚储水。',
         },
       },
       {
@@ -438,9 +461,9 @@ export function createSeedState(today = new Date()): AppState {
           zh: '本周六电子废物回收日',
         },
         body: {
-          en: 'Bring old phones, chargers and small appliances to the community centre, 9am to 1pm. Deposits earn 30 points per kg.',
-          ms: 'Bawa telefon lama, pengecas dan perkakas kecil ke pusat komuniti, 9 pagi hingga 1 tengah hari. Setiap kg mendapat 30 mata.',
-          zh: '请于上午 9 点至下午 1 点把旧手机、充电器和小家电带到社区中心。每公斤可得 30 积分。',
+          en: 'Bring old phones, chargers and small appliances to the City of Elmina community centre, 9am to 1pm. Deposits earn 30 points per kg.',
+          ms: 'Bawa telefon lama, pengecas dan perkakas kecil ke pusat komuniti City of Elmina, 9 pagi hingga 1 tengah hari. Setiap kg mendapat 30 mata.',
+          zh: '请于上午 9 点至下午 1 点把旧手机、充电器和小家电带到 City of Elmina 社区中心。每公斤可得 30 积分。',
         },
       },
       {
@@ -448,14 +471,14 @@ export function createSeedState(today = new Date()): AppState {
         date: ago(6),
         tag: 'service',
         title: {
-          en: 'New smart bin at Block B',
-          ms: 'Tong pintar baharu di Blok B',
-          zh: 'B 座新增智能回收箱',
+          en: 'New smart bin at Kanopi Residences',
+          ms: 'Tong pintar baharu di Kanopi Residences',
+          zh: 'Kanopi Residences 新增智能回收箱',
         },
         body: {
-          en: 'The Block B lobby now has a smart bin that weighs and verifies your deposit on the spot.',
-          ms: 'Lobi Blok B kini mempunyai tong pintar yang menimbang dan mengesahkan deposit anda serta-merta.',
-          zh: 'B 座大堂现已设置智能回收箱，可即时称重并核实您的投放。',
+          en: 'The Kanopi Residences lobby now has a smart bin that weighs and verifies your deposit on the spot.',
+          ms: 'Lobi Kanopi Residences kini mempunyai tong pintar yang menimbang dan mengesahkan deposit anda serta-merta.',
+          zh: 'Kanopi Residences 大堂现已设置智能回收箱，可即时称重并核实您的投放。',
         },
       },
       {
@@ -468,9 +491,9 @@ export function createSeedState(today = new Date()): AppState {
           zh: '街灯已更换为 LED',
         },
         body: {
-          en: 'All street lights in Jalan Hijau are now LED. Report any faulty light through Services.',
-          ms: 'Semua lampu jalan di Jalan Hijau kini LED. Laporkan lampu rosak melalui Perkhidmatan.',
-          zh: 'Jalan Hijau 所有街灯已换成 LED。如发现故障，请通过“服务”报告。',
+          en: 'All street lights in Elmina Green Seven are now LED. Report any faulty light through Services.',
+          ms: 'Semua lampu jalan di Elmina Green Seven kini LED. Laporkan lampu rosak melalui Perkhidmatan.',
+          zh: 'Elmina Green Seven 所有街灯已换成 LED。如发现故障，请通过“服务”报告。',
         },
       },
     ],

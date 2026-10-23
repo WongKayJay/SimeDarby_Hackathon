@@ -112,6 +112,15 @@ export interface Announcement {
   body: Localized
 }
 
+export type PropertyKind = 'landed' | 'highrise'
+
+/** A Sime Darby Property residential development taking part in challenges. */
+export interface PropertyArea {
+  name: string
+  township: string
+  kind: PropertyKind
+}
+
 export interface Profile {
   name: string
   address: string

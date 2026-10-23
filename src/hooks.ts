@@ -8,9 +8,10 @@ export function useCoachContext(): CoachContext {
     () => ({
       lang,
       name: state.profile.name,
+      household: state.profile.householdSize,
       s: summaries,
       rewardsFrom: Math.min(...state.rewards.map((r) => r.cost)),
     }),
-    [lang, state.profile.name, state.rewards, summaries],
+    [lang, state.profile.name, state.profile.householdSize, state.rewards, summaries],
   )
 }
