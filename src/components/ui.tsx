@@ -1,5 +1,5 @@
 import { X } from 'lucide-react'
-import { useEffect, useRef, type ButtonHTMLAttributes, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from 'react'
 import { useApp } from '../store'
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(' ')
@@ -122,23 +122,89 @@ const fills: Record<Tone, string> = {
   alert: 'bg-sun',
 }
 
-/** Horizontal progress. Value is 0–1; anything above 1 shows full. Animates transform only. */
-export function Progress({ value, tone = 'leaf', label, className }: { value: number; tone?: Tone; label: string; className?: string }) {
+/**
+ * Horizontal progress. Value is 0–1; anything above 1 shows full. Animates transform only.
+ * `pace` (0–1) draws a thin tick where the bar should be by today, so "ahead" or "behind" reads at a glance.
+ */
+export function Progress({
+  value,
+  tone = 'leaf',
+  label,
+  pace,
+  className,
+}: {
+  value: number
+  tone?: Tone
+  label: string
+  pace?: number
+  className?: string
+}) {
   const v = Math.max(0, Math.min(1, value))
+  const p = pace === undefined ? undefined : Math.max(0, Math.min(1, pace))
   return (
-    <div
-      role="progressbar"
-      aria-label={label}
-      aria-valuemin={0}
-      aria-valuemax={100}
-      aria-valuenow={Math.round(v * 100)}
-      className={cx('h-2.5 overflow-hidden rounded-full bg-paper-3', className)}
-    >
+    <div className={cx('relative', className)}>
       <div
-        className={cx('h-full origin-left rounded-full transition-transform duration-(--dur-long) ease-out', fills[tone])}
-        style={{ transform: `scaleX(${v})` }}
-      />
+        role="progressbar"
+        aria-label={label}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.round(v * 100)}
+        className="h-2.5 overflow-hidden rounded-full bg-paper-3"
+      >
+        <div
+          className={cx('h-full origin-left rounded-full transition-transform duration-(--dur-long) ease-out', fills[tone])}
+          style={{ transform: `scaleX(${v})` }}
+        />
+      </div>
+      {p !== undefined && (
+        <span
+          aria-hidden
+          className="pointer-events-none absolute -top-1 h-[1.125rem] w-0.5 -translate-x-1/2 rounded-full bg-ink-2"
+          style={{ left: `${p * 100}%` }}
+        />
+      )}
     </div>
+  )
+}
+
+const prefersReducedMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+/** Eases a number toward its latest value (400 ms, ease-out on the value). Reduced motion jumps straight there. */
+export function useCountUp(value: number, duration = 400) {
+  const [shown, setShown] = useState(prefersReducedMotion() ? value : 0)
+  const from = useRef(shown)
+
+  useEffect(() => {
+    if (prefersReducedMotion()) {
+      setShown(value)
+      return
+    }
+    const start = performance.now()
+    const a = from.current
+    let raf = 0
+    const step = (now: number) => {
+      const k = Math.min(1, (now - start) / duration)
+      const eased = 1 - Math.pow(1 - k, 3)
+      const v = a + (value - a) * eased
+      from.current = v
+      setShown(v)
+      if (k < 1) raf = requestAnimationFrame(step)
+    }
+    raf = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(raf)
+  }, [value, duration])
+
+  return shown
+}
+
+/** A number that ticks to its value. Screen readers get the final value once, not every frame. */
+export function CountUp({ value, format, className }: { value: number; format: (v: number) => string; className?: string }) {
+  const shown = useCountUp(value)
+  return (
+    <span className={cx('num', className)}>
+      <span aria-hidden>{format(shown)}</span>
+      <span className="sr-only">{format(value)}</span>
+    </span>
   )
 }
 

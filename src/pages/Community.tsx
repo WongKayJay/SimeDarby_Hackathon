@@ -2,7 +2,7 @@ import { Building2, CalendarDays, Droplet, House, Plus, Recycle, ShieldCheck, Tr
 import { useState } from 'react'
 import { Badge, Button, Card, cx, Field, IconChip, inputClass, PageHeader, Progress, Segmented, Sheet, type Tone } from '../components/ui'
 import { areaInfo, AREAS } from '../data/seed'
-import { formatDate, monthKey, uid } from '../lib/dates'
+import { formatDate, formatNumber, monthKey, uid } from '../lib/dates'
 import { useApp } from '../store'
 import type { Challenge, ChallengeMetric } from '../types'
 
@@ -25,12 +25,19 @@ function KindIcon({ area }: { area: string }) {
 }
 
 function ChallengeCard({ c }: { c: Challenge }) {
-  const { t, L, state, dispatch } = useApp()
+  const { t, lang, L, state, dispatch, today } = useApp()
+  const [showAll, setShowAll] = useState(false)
+  const [open, setOpen] = useState<string>()
   const sorted = [...c.areas].sort((a, b) => b.progress - a.progress).map((a, i) => ({ ...a, rank: i + 1 }))
   const leader = sorted[0]
   const m = METRIC[c.metric]
-  // Top three plus the resident's own area, so the card stays short.
-  const shown = sorted.filter((a) => a.rank <= 3 || a.area === state.profile.area)
+  // Top three plus the resident's own area, so the card stays short until they ask for the full table.
+  const shown = showAll ? sorted : sorted.filter((a) => a.rank <= 3 || a.area === state.profile.area)
+  const daysTotal = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate()
+  const pace = today.getDate() / daysTotal
+  const daysLeft = daysTotal - today.getDate()
+  const average = c.areas.length ? c.areas.reduce((s, a) => s + a.progress, 0) / c.areas.length : 0
+  const pct = (v: number) => `${formatNumber(v * 100, lang)}%`
 
   return (
     <Card as="li" className="flex flex-col">
@@ -41,30 +48,58 @@ function ChallengeCard({ c }: { c: Challenge }) {
           <p className="mt-1 text-sm text-muted">{L(c.goalLabel)}</p>
         </div>
       </div>
-      {c.createdByMe && <Badge className="mt-4 self-start">{t('challenge.byYou')}</Badge>}
+      <div className="mt-4 flex flex-wrap gap-2">
+        <Badge tone="sun">{t('challenge.daysLeft', { n: daysLeft })}</Badge>
+        {c.createdByMe && <Badge>{t('challenge.byYou')}</Badge>}
+        {c.areas.length > 0 && <Badge tone={m.tone}>{t('challenge.together', { p: pct(average) })}</Badge>}
+      </div>
 
-      <ol className="mt-6 space-y-5">
+      <ol className="mt-6 space-y-2">
         {shown.map((a) => {
           const mine = a.area === state.profile.area
-          const i = a.rank - 1
+          const expanded = open === a.area
+          const gap = leader ? leader.progress - a.progress : 0
           return (
             <li key={a.area}>
-              <div className="mb-2 flex items-baseline justify-between gap-2 text-sm">
-                <span className={cx('flex min-w-0 items-center gap-1.5', mine && 'font-semibold')}>
-                  <span className="w-4 shrink-0 text-muted num">{i + 1}</span>
-                  <KindIcon area={a.area} />
-                  <span className="truncate">{a.area}</span>
-                  {mine && <Badge>{t('challenge.yourArea')}</Badge>}
+              <button
+                aria-expanded={expanded}
+                onClick={() => setOpen(expanded ? undefined : a.area)}
+                className={cx(
+                  '-mx-2 block w-[calc(100%+1rem)] rounded-md px-2 py-2.5 text-left transition-colors duration-(--dur-micro) ease-out',
+                  expanded ? 'bg-paper-3' : 'hover:bg-paper-3',
+                )}
+              >
+                <span className="mb-2 flex items-baseline justify-between gap-2 text-sm">
+                  <span className={cx('flex min-w-0 items-center gap-1.5', mine && 'font-semibold')}>
+                    <span className="w-4 shrink-0 text-muted num">{a.rank}</span>
+                    <KindIcon area={a.area} />
+                    <span className="truncate">{a.area}</span>
+                    {mine && <Badge>{t('challenge.yourArea')}</Badge>}
+                  </span>
+                  <span className="shrink-0 text-muted num">{pct(a.progress)}</span>
                 </span>
-                <span className="shrink-0 text-muted num">{Math.round(a.progress * 100)}%</span>
-              </div>
-              <Progress value={a.progress} tone={mine ? 'brand' : m.tone} label={a.area} />
+                <Progress value={a.progress} pace={pace} tone={mine ? 'brand' : m.tone} label={a.area} />
+                {expanded && (
+                  <span className="reveal mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-2">
+                    <span>{areaInfo(a.area)?.township}</span>
+                    {a.households > 0 && <span className="num">{t('challenge.households', { n: a.households })}</span>}
+                    <span className={cx('num', a.rank === 1 ? 'text-leaf' : 'text-muted')}>
+                      {a.rank === 1 ? t('challenge.inFront') : t('challenge.behind', { p: pct(gap), area: leader.area })}
+                    </span>
+                  </span>
+                )}
+              </button>
             </li>
           )
         })}
       </ol>
+      {sorted.length > shown.length || showAll ? (
+        <button onClick={() => setShowAll(!showAll)} className="mt-3 min-h-10 self-start text-sm font-medium text-brand hover:underline">
+          {showAll ? t('challenge.showTop') : t('challenge.showAll', { n: sorted.length })}
+        </button>
+      ) : null}
 
-      <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-8">
+      <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-6">
         {leader && (
           <p className="flex items-center gap-1.5 text-sm text-muted">
             <Trophy size={16} className="text-power" aria-hidden /> {t('challenge.leading', { area: leader.area })}

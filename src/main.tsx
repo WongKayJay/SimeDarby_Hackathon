@@ -4,6 +4,7 @@ import './styles/index.css'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { createHashRouter, Navigate, RouterProvider } from 'react-router-dom'
+import { registerSW } from 'virtual:pwa-register'
 import { AppShell } from './components/AppShell'
 import Coach from './pages/Coach'
 import Community from './pages/Community'
@@ -33,6 +34,10 @@ const router = createHashRouter([
     ],
   },
 ])
+
+// Offline support. When a new version is deployed, the new service worker takes over and the page
+// reloads once, so nobody is left on a stale cached build.
+registerSW({ immediate: true })
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

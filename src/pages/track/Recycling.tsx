@@ -1,16 +1,20 @@
-import { Clock, QrCode } from 'lucide-react'
+import { Clock, QrCode, X } from 'lucide-react'
 import { useState } from 'react'
 import { MaterialIcon } from '../../components/MaterialIcon'
 import { ScanSheet } from '../../components/ScanSheet'
-import { Badge, Button, Card, EmptyState, Progress, SectionTitle } from '../../components/ui'
+import { Badge, Button, Card, CountUp, cx, EmptyState, Progress, SectionTitle } from '../../components/ui'
 import { POINTS_PER_KG } from '../../config'
 import { formatDate, formatNumber } from '../../lib/dates'
 import { useApp } from '../../store'
+import type { Material } from '../../types'
 
 export default function Recycling() {
-  const { t, lang, state, summaries } = useApp()
+  const { t, lang, state, summaries, today } = useApp()
   const r = summaries.recycling
   const [scanOpen, setScanOpen] = useState(false)
+  const [only, setOnly] = useState<Material>()
+  const deposits = state.deposits.filter((d) => !only || d.material === only).slice(0, 20)
+  const pace = today.getDate() / new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate()
   const stationName = (id: string) => state.stations.find((s) => s.id === id)?.name ?? ''
   const maxKg = Math.max(...r.byMaterial.map(([, kg]) => kg), 1)
 
@@ -20,10 +24,10 @@ export default function Recycling() {
         <Card>
           <p className="text-sm text-muted">{t('rec.thisMonth')}</p>
           <p className="mt-3 flex items-baseline gap-2">
-            <span className="font-display text-[2.75rem] font-semibold leading-none num">{formatNumber(r.verifiedKg, lang, 1)}</span>
+            <CountUp value={r.verifiedKg} format={(v) => formatNumber(v, lang, 1)} className="font-display text-[2.75rem] font-semibold leading-none" />
             <span className="text-muted">{t('common.kg')}</span>
           </p>
-          <Progress value={r.progress} tone="leaf" label={t('rec.thisMonth')} className="mt-6" />
+          <Progress value={r.progress} pace={pace} tone="leaf" label={t('rec.thisMonth')} className="mt-6" />
           <div className="mt-3 flex flex-wrap justify-between gap-x-4 gap-y-1 text-sm text-muted num">
             <span>{t('rec.goal', { t: r.target })}</span>
             <span>{r.pendingKg > 0 ? t('rec.pendingNote', { kg: formatNumber(r.pendingKg, lang, 2) }) : t('rec.allTime', { kg: formatNumber(r.allTimeKg, lang, 1) })}</span>
@@ -38,27 +42,54 @@ export default function Recycling() {
           {r.byMaterial.length === 0 ? (
             <EmptyState>{t('rec.empty')}</EmptyState>
           ) : (
-            <ul className="flex flex-col gap-5">
-              {r.byMaterial.map(([m, kg]) => (
-                <li key={m}>
-                  <div className="mb-2 flex items-baseline justify-between gap-3 text-sm">
-                    <span className="font-medium">{t(`material.${m}`)}</span>
-                    <span className="text-muted num">
-                      {formatNumber(kg, lang, 1)} {t('common.kg')} · {POINTS_PER_KG[m]} {t('common.pts')}/{t('common.kg')}
-                    </span>
-                  </div>
-                  <Progress value={kg / maxKg} tone="leaf" label={t(`material.${m}`)} />
-                </li>
-              ))}
-            </ul>
+            <>
+              <p className="-mt-2 mb-4 text-sm text-muted">{t('rec.filter')}</p>
+              <ul className="flex flex-col gap-1">
+                {r.byMaterial.map(([m, kg]) => (
+                  <li key={m}>
+                    <button
+                      aria-pressed={only === m}
+                      onClick={() => setOnly(only === m ? undefined : m)}
+                      className={cx(
+                        'block w-full rounded-md px-3 py-3 text-left transition-colors duration-(--dur-micro) ease-out',
+                        only === m ? 'bg-leaf-soft' : 'hover:bg-paper-3',
+                      )}
+                    >
+                      <span className="mb-2 flex items-center gap-3 text-sm">
+                        <MaterialIcon material={m} size="sm" />
+                        <span className="flex-1 font-medium">{t(`material.${m}`)}</span>
+                        <span className="text-muted num">
+                          {formatNumber(kg, lang, 1)} {t('common.kg')} · {POINTS_PER_KG[m]} {t('common.pts')}/{t('common.kg')}
+                        </span>
+                      </span>
+                      <Progress value={kg / maxKg} tone="leaf" label={t(`material.${m}`)} />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </>
           )}
         </section>
       </div>
 
       <Card>
-        <SectionTitle>{t('rec.history')}</SectionTitle>
+        <SectionTitle
+          action={
+            only && (
+              <button
+                onClick={() => setOnly(undefined)}
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-leaf-soft px-3 text-sm font-medium text-leaf hover:bg-paper-3"
+              >
+                {t('rec.showing', { m: t(`material.${only}`) })}
+                <X size={14} aria-label={t('rec.clear')} />
+              </button>
+            )
+          }
+        >
+          {t('rec.history')}
+        </SectionTitle>
         <ul className="divide-y divide-rule-2">
-          {state.deposits.slice(0, 20).map((d) => (
+          {deposits.map((d) => (
             <li key={d.id} className="flex items-center gap-4 py-4 first:pt-0 last:pb-0">
               <MaterialIcon material={d.material} />
               <div className="min-w-0 flex-1">

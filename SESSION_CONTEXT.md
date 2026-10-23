@@ -25,6 +25,7 @@ Last updated: 2026-10-23. Start a new session by asking Claude to read this file
 - **Township services:** maintenance requests (leaks, bins and so on), photo upload, a four-step status tracker, announcements.
 - **AI coach:** offline in three languages. It searches a library of 14 saving guides (`src/data/articles.ts`), quotes the best match with a source link, ties it to the household's numbers, offers follow-up questions, and continues on "tell me more". Replies type out like a streaming model. A Guides tab lists the library. It can call an LLM if `VITE_COACH_ENDPOINT` is set (the retrieved guides are sent as `knowledge`); the key stays on a server.
 - **Interest groups:** join or leave.
+- **Interactive dashboards (2026-10-23):** Home greets the resident with their development ("Welcome back to Elmina Green Seven · City of Elmina") and opens with the Month strip (`src/components/MonthStrip.tsx`: drag or arrow-key scrub through daily kWh, litres and deposits). Shared patterns: pace markers on progress bars, selectable bar charts, a daily chart, what-if sliders (Electricity, Water), material filters (Recycling), reward and history filters plus copy-code (Rewards), expandable challenge rows (Community), and count-up numbers. Rules live in `DESIGN.md`.
 - **Settings:** language, theme (light, dark or system), targets, and reset demo data.
 
 ## Decisions the user made

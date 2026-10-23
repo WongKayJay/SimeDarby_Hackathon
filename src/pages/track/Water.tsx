@@ -2,13 +2,13 @@ import { CircleCheck, Droplet, TriangleAlert } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { TipList } from '../../components/TipList'
 import { Button, Card, pageStack } from '../../components/ui'
-import { UtilityOverview, UtilityTarget, UtilityTrend } from '../../components/Utility'
+import { UtilityDaily, UtilityOverview, UtilityTarget, UtilityTrend, WhatIf } from '../../components/Utility'
 import { WATER_TIPS } from '../../data/tips'
 import { formatDate, formatNumber } from '../../lib/dates'
 import { useApp } from '../../store'
 
 export default function Water() {
-  const { t, lang, summaries, dispatch } = useApp()
+  const { t, lang, state, summaries, dispatch } = useApp()
   const navigate = useNavigate()
   const u = summaries.water
   const props = { kind: 'water' as const, u, tone: 'water' as const, unit: t('common.m3'), digits: 1 }
@@ -54,10 +54,20 @@ export default function Water() {
       </div>
 
       <UtilityTrend {...props} />
+      <UtilityDaily
+        u={u}
+        daily={state.water.daily}
+        tone="water"
+        unit={t('common.litres')}
+        digits={0}
+        dailyTarget={(u.target * 1000) / u.daysTotal}
+        alertDays={summaries.alerts.map((a) => a.date)}
+      />
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start">
+        <WhatIf {...props} household={state.profile.householdSize} />
         <UtilityTarget {...props} />
-        <TipList title={t('water.tips')} tips={WATER_TIPS} icon={<Droplet size={18} className="text-water" aria-hidden />} />
       </div>
+      <TipList title={t('water.tips')} tips={WATER_TIPS} icon={<Droplet size={18} className="text-water" aria-hidden />} />
     </div>
   )
 }

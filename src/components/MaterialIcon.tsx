@@ -11,6 +11,10 @@ const ICONS: Record<Material, React.ReactNode> = {
   oil: <Droplets size={20} />,
 }
 
-export function MaterialIcon({ material }: { material: Material }) {
-  return <IconChip tone="leaf">{ICONS[material]}</IconChip>
+export function MaterialIcon({ material, size = 'md' }: { material: Material; size?: 'sm' | 'md' }) {
+  return (
+    <IconChip tone="leaf" className={size === 'sm' ? 'size-8! [&_svg]:size-4' : undefined}>
+      {ICONS[material]}
+    </IconChip>
+  )
 }

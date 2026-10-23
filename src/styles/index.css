@@ -63,6 +63,13 @@
   ::selection {
     background: var(--color-brand-soft);
   }
+
+  /* Browser-drawn surfaces take the palette too: caret, native controls, scrollbars. */
+  :root {
+    accent-color: var(--color-brand);
+    caret-color: var(--color-brand);
+    scrollbar-color: var(--color-rule) transparent;
+  }
 }
 
 @layer utilities {
@@ -92,6 +99,33 @@
     transform: translateY(8px);
     animation: reveal var(--dur-long) var(--ease-out) forwards;
     animation-delay: calc(var(--i, 0) * 50ms);
+  }
+}
+
+/* Daily bars rise once from the baseline, left to right, like the month filling in. */
+.grow-bar {
+  transform-origin: bottom;
+  animation: grow-bar var(--dur-long) var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 12ms);
+}
+
+@keyframes grow-bar {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+/* A voucher code is uncovered left to right when it's issued — the one celebratory moment in Rewards. */
+.uncover {
+  animation: uncover 560ms var(--ease-out) both;
+}
+
+@keyframes uncover {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
   }
 }
 
@@ -169,5 +203,10 @@ dialog.sheet::backdrop {
   dialog.sheet[open] {
     animation: fade-in 150ms linear forwards;
     transform: none;
+  }
+
+  .grow-bar,
+  .uncover {
+    animation: fade-in 150ms linear both;
   }
 }

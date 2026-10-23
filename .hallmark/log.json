@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-10-23",
+    "macrostructure": "App shell (bottom tabs + N3 side rail) · Workbench dashboards",
+    "theme": "custom",
+    "theme_axes": "light / geometric-sans / warm",
+    "vibe": "soft heritage: cream, sand, red as accent",
+    "enrichment": "none (data is the content)",
+    "brief": "EcoTrack · interactive dashboards: month strip, selectable charts, what-if sliders, pace markers",
+    "design_md": "DESIGN.md"
+  },
+  {
     "date": "2026-10-22",
     "macrostructure": "App shell (bottom tabs + N3 side rail)",
     "theme": "custom",
